@@ -1,0 +1,1281 @@
+/* Couleurs */
+:root{--vert:#abc178;--creme:#efe9d2;--marron:#6b584c;--caramel:#a98467}
+*{margin:0;padding:0;box-sizing:border-box}
+body{overflow-x:hidden}
+.page{position:relative;width:100%;overflow:hidden;container-type:inline-size}
+.page div,.page a,.page button{position:absolute}
+a,button{display:block;color:inherit;text-decoration:none;background:none;border:0;cursor:pointer;font:inherit}
+svg,img,video{display:block;width:100%;height:100%;overflow:visible}
+img,video{object-fit:cover}
+.h{opacity:0;pointer-events:none}
+.d,.h{transition:opacity .3s}
+[data-hover]:hover>.d,[data-hover]:active>.d,[data-hover]:focus-visible>.d,.actif>.d{opacity:0}
+[data-hover]:hover>.h,[data-hover]:active>.h,[data-hover]:focus-visible>.h,.actif>.h{opacity:1}
+/* Formulaire */
+.page .champ{position:absolute;display:flex;flex-direction:column;gap:.3em;font-family:'Cherry Bomb One',sans-serif;color:var(--creme)}
+.champ>span{display:block;line-height:1.1;transition:color .2s}
+.champ:hover>span,.champ:focus-within>span{color:var(--vert)}
+.champ input,.champ textarea{flex:1;width:100%;min-height:0;padding:.3em .7em;border:0;border-radius:.5em;background:var(--creme);color:var(--marron);font:400 .65em 'Baloo 2',sans-serif;resize:none}
+.champ input:focus,.champ textarea:focus{outline:4px solid var(--vert);outline-offset:4px}
+form button svg{pointer-events:auto}
+/* Filtres : le bouton survolé ou choisi devient vert et lumineux */
+[data-filtres] .h{display:none}
+[data-filtres] [data-hover]>.d{opacity:1!important}
+[data-filtres]>:hover,[data-filtres]>.actif{box-shadow:0 0 1.2cqw var(--vert);border-radius:99px}
+[data-filtres]>:hover .d *,[data-filtres]>.actif .d *{color:var(--vert)!important}
+/* Liens et boutons */
+.page .lien{position:absolute;display:flex;align-items:center;justify-content:center;white-space:nowrap;color:var(--c);transition:color .2s,text-shadow .2s,box-shadow .2s}
+.page .lien:hover,.page .lien:focus-visible,.page .lien:active{color:var(--h);text-shadow:0 0 .5em color-mix(in srgb,var(--h) 70%,transparent)}
+.page .bouton:hover,.page .bouton:focus-visible{box-shadow:0 0 .8em var(--vert)}
+.lien b{font-weight:400;margin-right:.35em}
+.page .retour{border:1px solid currentColor;border-radius:99px}
+/* Bandeaux : alternance étoile / texte, centrés */
+.pub{overflow:hidden;color:var(--marron);font-family:'Cherry Bomb One',sans-serif}
+.page .pub .piste{position:static;display:flex;width:max-content;height:100%}
+.page .pub .groupe{position:static;display:flex;align-items:center;gap:var(--ecart);padding-right:var(--ecart)}
+.pub b{font-weight:400;line-height:1;white-space:nowrap}
+.pub svg{overflow:visible}
+@font-face{font-family:'Harlow';src:url(fonts/harlow.ttf)}
+/* Projets : survol = assombrissement seul, à la même taille */
+[data-sombre]>.d{opacity:1!important}
+.page [data-sombre]>.h{box-shadow:none;filter:none;background:rgba(0,0,0,.7);border-radius:var(--r)}
+[data-sombre]>.h>:first-child{display:none}
+.page [data-sombre]>.h>:last-child{left:5%;top:0;width:90%;height:100%;display:flex;flex-direction:column;justify-content:center;text-align:center}
+/* Bouton Envoyer : seule la couleur du texte change */
+form button .h{display:none}
+form button [data-hover]>.d{opacity:1!important}
+form button .d div{transition:color .2s}
+form button:hover .d div{color:var(--marron)!important}
+/* Mobile : les boutons gardent leurs couleurs quand on les touche */
+.page.tel a.lien.bouton:is(:hover,:focus,:active){color:var(--c);text-shadow:none;box-shadow:none}
+/* Cadres "Mes projets" mobile */
+.tel .cadre .h{display:none}
+.tel .cadre>.d{opacity:1!important}
+.tel .cadre>:first-child>:first-child{background:var(--marron)!important}
+.tel .cadre svg path{fill:var(--vert)!important}
+.tel .cadre.pair>:first-child>:first-child{background:var(--vert)!important}
+.tel .cadre.pair svg path{fill:var(--marron)!important}
+.tel .cadre:active svg path{fill:#dde3b5!important}
+/* Exemple de la police Harlow */
+.specimen{font-family:'Harlow',cursive;fill:#fff;text-anchor:middle}
+/* Sur fond vert, le survol ne doit pas devenir vert (texte invisible) */
+.page [data-vert] a.lien{--h:var(--marron)}
+.menu .page a.lien{--h:var(--creme)}
+/* Bouton « Découvrir mes créations » */
+.page a.cta{position:absolute;z-index:2;display:flex;align-items:center;justify-content:center;white-space:nowrap;border-style:solid;border-color:currentColor;border-radius:99px;color:var(--marron);font-family:'Cherry Bomb One',sans-serif;line-height:1;transition:color .25s,box-shadow .25s,text-shadow .25s}
+.page a.cta:hover,.page a.cta:focus-visible,.page a.cta:active{color:var(--creme);box-shadow:0 0 .8em rgba(239,233,210,.7);text-shadow:0 0 .5em rgba(239,233,210,.7)}
+.tel a.cta::after{content:'';position:absolute;inset:-10px 0}
+/* Menu burger : fond légèrement transparent (la page reste visible derrière) */
+.menu .page>div:first-child{background:transparent!important}
+/* Desktop / mobile */
+.tel,.menu{display:none}
+@media(max-width:767px){.ordi{display:none}.tel{display:block}.menu:not([hidden]){display:block;position:fixed;inset:0;z-index:20;overflow:auto;background:rgba(171,193,120,.92)}}
+/* Positions issues de la maquette */
+.e0{aspect-ratio:1440/3026;background:rgba(239,233,210,1)}
+.e1{left:0cqw;top:0cqw;width:100cqw;height:55.903cqw;background:rgba(107,88,76,1)}
+.e2{left:72.639cqw;top:2.708cqw;width:14.861cqw;height:2.708cqw;font:400 2.222cqw/1 'Cherry Bomb One',sans-serif;--c:rgba(239,233,210,1);--h:rgba(107,88,76,1)}
+.e3{left:89.653cqw;top:2.708cqw;width:11.042cqw;height:2.708cqw;font:400 2.222cqw/1 'Cherry Bomb One',sans-serif;--c:rgba(239,233,210,1);--h:rgba(171,193,120,1)}
+.e4{left:57.778cqw;top:2.708cqw;width:14.861cqw;height:2.708cqw;font:400 2.222cqw/1 'Cherry Bomb One',sans-serif;--c:rgba(239,233,210,1);--h:rgba(171,193,120,1)}
+.e5{left:72.639cqw;top:2.708cqw;width:14.861cqw;height:2.708cqw;font:400 2.222cqw/1 'Cherry Bomb One',sans-serif;--c:rgba(239,233,210,1);--h:rgba(171,193,120,1)}
+.e6{left:0cqw;top:0cqw;width:20.694cqw;height:4.167cqw;overflow:hidden}
+.e7{inset:0;filter:drop-shadow(0 0 0.694cqw rgba(171,193,120,1));}
+.e8{inset:0;}
+.e9{left:1.389cqw;top:1.389cqw;width:20.694cqw;height:4.167cqw}
+.ea{position:absolute;width:100.00%;height:324.87%;left:-0.02%;top:-62.50%}
+.eb{left:0;top:0;width:100%;height:100%;background:rgba(9,0,0,0.44);pointer-events:none}
+.ec{left:0cqw;top:6.667cqw;width:100cqw;height:41.042cqw;overflow:hidden}
+.ed{left:7.083cqw;top:16.042cqw;width:67.986cqw;height:8.889cqw;font:400 8.889cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(239,233,210,1);text-align:left;white-space:nowrap;white-space:pre;line-height:8.889cqw}
+.ee{left:7.083cqw;top:23.889cqw;width:67.986cqw;height:6.667cqw;font:400 6.667cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(239,233,210,1);text-align:left;white-space:nowrap;white-space:pre;line-height:6.667cqw}
+.ef{left:0cqw;top:0cqw;width:100cqw;height:16.042cqw;background:rgba(107,88,76,1)}
+.eg{left:0.963cqw;top:0.965cqw;width:1.053cqw;height:1.053cqw}
+.eh{left:0cqw;top:0cqw;width:2.979cqw;height:2.984cqw}
+.ei{left:0.963cqw;top:0.965cqw;width:1.053cqw;height:1.053cqw;filter:drop-shadow(0cqw 0cqw 1.389cqw rgba(171,193,120,1))}
+.ej{left:0cqw;top:0cqw;width:2.979cqw;height:2.984cqw;filter:drop-shadow(0cqw 0cqw 1.389cqw rgba(171,193,120,1))}
+.ek{left:82.292cqw;top:6.528cqw;width:2.979cqw;height:2.984cqw}
+.el{left:0cqw;top:0cqw;width:14.861cqw;height:2.708cqw;font:400 2.222cqw/1 'Cherry Bomb One',sans-serif;--c:rgba(239,233,210,1);--h:rgba(171,193,120,1)}
+.em{left:12.014cqw;top:0cqw;width:14.861cqw;height:2.708cqw;font:400 2.222cqw/1 'Cherry Bomb One',sans-serif;--c:rgba(239,233,210,1);--h:rgba(171,193,120,1)}
+.en{left:26.875cqw;top:0cqw;width:11.042cqw;height:2.708cqw;font:400 2.222cqw/1 'Cherry Bomb One',sans-serif;--c:rgba(239,233,210,1);--h:rgba(171,193,120,1)}
+.eo{left:35.208cqw;top:6.806cqw;width:37.917cqw;height:2.708cqw}
+.ep{left:4.792cqw;top:5.347cqw;width:20.694cqw;height:4.167cqw}
+.eq{left:0cqw;top:0cqw;width:2.737cqw;height:2.737cqw}
+.er{left:0cqw;top:0cqw;width:2.737cqw;height:2.737cqw;filter:drop-shadow(0cqw 0cqw 1.389cqw rgba(171,193,120,1))}
+.es{left:88.819cqw;top:6.806cqw;width:2.737cqw;height:2.737cqw}
+.et{left:0cqw;top:12.083cqw;width:100cqw;height:2.5cqw;font:400 1.667cqw/1 'Cherry Bomb One',sans-serif;--c:rgba(239,233,210,1);--h:rgba(171,193,120,1)}
+.eu{left:0.208cqw;top:11.806cqw;width:99.792cqw;height:0cqw;height:0;border-top:max(1px,0.069cqw) solid rgba(239,233,210,1)}
+.ev{left:-0.069cqw;top:194.097cqw;width:100cqw;height:16.042cqw}
+.ew{left:6.667cqw;top:187.778cqw;width:19.722cqw;height:2.847cqw;font:600 1.481cqw/1 'Baloo 2',sans-serif;--c:#6b584c;--h:#abc178}
+.ex{position:absolute;width:99.91%;height:100.00%;left:0.05%;top:0.00%}
+.ey{left:6.528cqw;top:57.917cqw;width:31.042cqw;height:41.458cqw;overflow:hidden}
+.ez{position:absolute;width:100.00%;height:107.10%;left:0.00%;top:-4.77%}
+.e10{left:41.111cqw;top:57.917cqw;width:25.347cqw;height:42.014cqw;overflow:hidden}
+.e11{position:absolute;width:99.91%;height:100.06%;left:-0.00%;top:-0.06%}
+.e12{left:68.056cqw;top:74.792cqw;width:25.069cqw;height:25.139cqw;overflow:hidden}
+.e13{position:absolute;width:118.73%;height:100.00%;left:-6.40%;top:0.00%}
+.e14{left:48.056cqw;top:103.125cqw;width:45.208cqw;height:30.278cqw;overflow:hidden}
+.e15{position:absolute;width:117.71%;height:123.54%;left:-10.04%;top:-16.86%}
+.e16{left:6.528cqw;top:137.917cqw;width:24.444cqw;height:34.097cqw;overflow:hidden}
+.e17{position:absolute;width:115.56%;height:124.16%;left:-6.11%;top:-19.91%}
+.e18{left:37.708cqw;top:137.917cqw;width:24.444cqw;height:34.097cqw;overflow:hidden}
+.e19{position:absolute;width:116.81%;height:148.85%;left:-6.23%;top:-27.57%}
+.e1a{left:68.889cqw;top:137.917cqw;width:24.514cqw;height:34.097cqw;overflow:hidden}
+.e1b{position:absolute;width:100.00%;height:100.00%;left:0.00%;top:0.00%}
+.e1c{left:6.528cqw;top:103.125cqw;width:40.208cqw;height:30.278cqw;overflow:hidden}
+.e1d{left:67.778cqw;top:84.931cqw;width:13.889cqw;height:16.389cqw}
+.e1e{left:0cqw;top:175.833cqw;width:33.056cqw;height:8.472cqw;background:rgba(171,193,120,1)}
+.e1f{left:33.056cqw;top:175.833cqw;width:33.889cqw;height:8.472cqw;background:rgba(221,227,181,1)}
+.e1g{left:66.944cqw;top:175.833cqw;width:33.056cqw;height:8.472cqw;background:rgba(169,132,103,1)}
+.e1h{left:0.764cqw;top:0.833cqw;width:6.458cqw;height:6.319cqw}
+.e1i{left:80.208cqw;top:176.181cqw;width:7.639cqw;height:8.333cqw;overflow:hidden}
+.e1j{left:1.993cqw;top:0.671cqw;width:4.321cqw;height:4.321cqw}
+.e1k{left:0.95cqw;top:2.831cqw;width:2.235cqw;height:3.651cqw}
+.e1l{left:0.726cqw;top:2.592cqw;width:0.415cqw;height:0.415cqw}
+.e1m{left:47.083cqw;top:176.458cqw;width:7.153cqw;height:7.153cqw;overflow:hidden}
+.e1n{left:1.389cqw;top:179.028cqw;width:30.278cqw;height:2.708cqw;font:400 2.778cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(221,227,181,1);text-align:center;white-space:nowrap;white-space:pre;line-height:2.778cqw}
+.e1o{aspect-ratio:375/4121;background:rgba(255,255,255,1)}
+.e1p{left:0cqw;top:0.533cqw;width:100cqw;height:1098.4cqw;background:rgba(239,233,210,1)}
+.e1q{left:66.933cqw;top:1025.867cqw;width:33.067cqw;height:14.667cqw;background:rgba(169,132,103,1)}
+.e1r{left:1.493cqw;top:1.627cqw;width:12.625cqw;height:12.336cqw}
+.e1s{left:76.267cqw;top:1025.333cqw;width:14.933cqw;height:16.267cqw;overflow:hidden}
+.e1t{left:33.6cqw;top:1025.867cqw;width:33.333cqw;height:14.667cqw;background:rgba(221,227,181,1)}
+.e1u{left:0cqw;top:1025.6cqw;width:33.6cqw;height:14.667cqw;background:rgba(171,193,120,1)}
+.e1v{left:0cqw;top:0cqw;width:100.267cqw;height:39.2cqw;background:rgba(107,88,76,1)}
+.e1w{left:82.856cqw;top:7.545cqw;width:3.905cqw;height:3.905cqw}
+.e1x{left:30.133cqw;top:2.4cqw;width:42.133cqw;height:6.4cqw;font:400 5.333cqw/1 'Cherry Bomb One',sans-serif;--c:rgba(239,233,210,1);--h:#abc178}
+.e1y{left:30.133cqw;top:12cqw;width:42.133cqw;height:6.933cqw;font:400 5.333cqw/1 'Cherry Bomb One',sans-serif;--c:rgba(239,233,210,1);--h:#abc178}
+.e1z{left:30.133cqw;top:22.133cqw;width:42.133cqw;height:4.267cqw;font:400 5.333cqw/1 'Cherry Bomb One',sans-serif;--c:rgba(239,233,210,1);--h:#abc178}
+.e20{position:absolute;width:90.49%;height:92.41%;left:2.37%;top:7.59%}
+.e21{left:0cqw;top:0cqw;width:26.4cqw;height:16.8cqw;overflow:hidden}
+.e22{left:3.733cqw;top:7.467cqw;width:26.4cqw;height:16.8cqw}
+.e23{left:0cqw;top:0cqw;width:7.2cqw;height:7.2cqw}
+.e24{left:2.327cqw;top:2.329cqw;width:2.546cqw;height:2.541cqw}
+.e25{left:0cqw;top:0cqw;width:11.439cqw;height:11.458cqw;filter:drop-shadow(0cqw 0cqw 5.333cqw rgba(107,88,76,1))}
+.e26{left:3.697cqw;top:3.706cqw;width:4.044cqw;height:4.044cqw;filter:drop-shadow(0cqw 0cqw 5.333cqw rgba(107,88,76,1))}
+.e27{left:78.4cqw;top:5.867cqw;width:7.2cqw;height:7.2cqw}
+.e28{left:0cqw;top:0cqw;width:10.511cqw;height:10.511cqw;filter:drop-shadow(0cqw 0cqw 5.333cqw rgba(171,193,120,1))}
+.e29{left:78.4cqw;top:18.133cqw;width:7.2cqw;height:7.2cqw}
+.e2a{left:0cqw;top:30.667cqw;width:100.267cqw;height:0cqw;height:0;border-top:max(1px,0.267cqw) solid rgba(239,233,210,1)}
+.e2b{left:0cqw;top:0cqw;width:96.267cqw;height:8.533cqw;font:400 4.267cqw/1 'Cherry Bomb One',sans-serif;--c:rgba(239,233,210,1);--h:#abc178}
+.e2c{left:3.733cqw;top:30.667cqw;width:96.267cqw;height:8.533cqw}
+.e2d{left:0cqw;top:1059.733cqw;width:100.267cqw;height:39.2cqw}
+.e2e{left:0cqw;top:1025.6cqw;width:33.6cqw;height:14.667cqw;font:400 4.267cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(221,227,181,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:4.267cqw;display:flex;flex-direction:column;justify-content:center}
+.e2f{left:4.012cqw;top:1.35cqw;width:8.7cqw;height:8.7cqw}
+.e2g{left:1.912cqw;top:5.7cqw;width:4.5cqw;height:7.35cqw}
+.e2h{left:1.461cqw;top:5.217cqw;width:0.835cqw;height:0.835cqw}
+.e2i{left:42.933cqw;top:1025.867cqw;width:14.4cqw;height:14.4cqw;overflow:hidden}
+.e2j{left:0cqw;top:0cqw;width:47.467cqw;height:6.933cqw;font:600 3.605cqw/1 'Baloo 2',sans-serif;--c:#6b584c;--h:#abc178}
+.e2k{left:4.533cqw;top:1046.667cqw;width:47.467cqw;height:6.933cqw}
+.e2l{left:7.467cqw;top:143.2cqw;width:85.067cqw;height:113.067cqw;overflow:hidden}
+.e2m{left:7.467cqw;top:264.267cqw;width:85.067cqw;height:141.867cqw;overflow:hidden}
+.e2n{position:absolute;width:99.98%;height:99.85%;left:-0.00%;top:0.15%}
+.e2o{left:7.467cqw;top:414.133cqw;width:85.067cqw;height:86.133cqw;overflow:hidden}
+.e2p{left:7.467cqw;top:580.8cqw;width:85.067cqw;height:57.333cqw;overflow:hidden}
+.e2q{left:7.467cqw;top:646.133cqw;width:85.067cqw;height:117.867cqw;overflow:hidden}
+.e2r{left:7.467cqw;top:772cqw;width:85.067cqw;height:117.867cqw;overflow:hidden}
+.e2s{left:7.467cqw;top:897.867cqw;width:85.067cqw;height:117.867cqw;overflow:hidden}
+.e2t{left:7.467cqw;top:508.267cqw;width:85.067cqw;height:64.533cqw;overflow:hidden}
+.e2u{left:0cqw;top:0cqw;width:100cqw;height:135.2cqw;background:rgba(107,88,76,1)}
+.e2v{position:absolute;width:100.00%;height:152.44%;left:-0.03%;top:-28.89%}
+.e2w{left:0cqw;top:32.8cqw;width:100cqw;height:87.467cqw;overflow:hidden}
+.e2x{left:4cqw;top:58.133cqw;width:96cqw;height:8.8cqw;font:400 10.667cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(239,233,210,1);text-align:left;white-space:nowrap;white-space:pre;line-height:10.667cqw}
+.e2y{left:5.067cqw;top:70.933cqw;width:40cqw;height:6.4cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(239,233,210,1);text-align:left;white-space:nowrap;white-space:pre;line-height:6.4cqw}
+.e2z{left:0cqw;top:0cqw;width:18.933cqw;height:20.267cqw}
+.e30{left:6.779cqw;top:8.867cqw;width:5.259cqw;height:0.691cqw;background:rgba(107,88,76,1)}
+.e31{left:6.779cqw;top:10.939cqw;width:5.259cqw;height:0.691cqw;background:rgba(107,88,76,1)}
+.e32{left:77.067cqw;top:8.267cqw;width:18.933cqw;height:20.267cqw}
+.e33{left:0cqw;top:0cqw;width:50.4cqw;height:10.133cqw;overflow:hidden}
+.e34{left:5.067cqw;top:12.533cqw;width:50.4cqw;height:10.133cqw}
+.e35{height:177.9cqw}
+.e36{left:0cqw;top:0cqw;width:100cqw;height:177.867cqw;background:rgba(171,193,120,1)}
+.e37{left:77.067cqw;top:8.267cqw;width:18.667cqw;height:20.267cqw}
+.e38{left:5.067cqw;top:53.867cqw;width:91.733cqw;height:13.333cqw;font:400 12.8cqw/1 'Cherry Bomb One',sans-serif;--c:rgba(107,88,76,1);--h:#abc178}
+.e39{left:5.067cqw;top:91.2cqw;width:91.733cqw;height:15.2cqw;font:400 12.8cqw/1 'Cherry Bomb One',sans-serif;--c:rgba(107,88,76,1);--h:#abc178}
+.e3a{left:5.067cqw;top:130.4cqw;width:91.733cqw;height:9.333cqw;font:400 12.8cqw/1 'Cherry Bomb One',sans-serif;--c:rgba(107,88,76,1);--h:#abc178}
+.e3b{left:7.41cqw;top:8cqw;width:6.423cqw;height:0.691cqw;transform-origin:0 0;transform:matrix(0.7238,0.6900,-0.6900,0.7238,0,0);background:rgba(239,233,210,1)}
+.e3c{left:6.933cqw;top:12.449cqw;width:6.424cqw;height:0.691cqw;transform-origin:0 0;transform:matrix(0.7213,-0.6926,0.6926,0.7213,0,0);background:rgba(239,233,210,1)}
+.e3d{aspect-ratio:1440/2987;background:rgba(239,233,210,1)}
+.e3e{position:absolute;width:99.98%;height:100.00%;left:0.01%;top:0.00%}
+.e3f{left:5.625cqw;top:109.514cqw;width:45.069cqw;height:25.347cqw;overflow:hidden}
+.e3g{position:absolute;width:99.22%;height:99.87%;left:0.59%;top:0.07%}
+.e3h{left:57.778cqw;top:112.431cqw;width:35.417cqw;height:19.792cqw;overflow:hidden}
+.e3i{position:absolute;width:100.02%;height:100.00%;left:-0.01%;top:0.00%}
+.e3j{left:9.653cqw;top:139.514cqw;width:40.486cqw;height:22.778cqw;overflow:hidden}
+.e3k{left:40.278cqw;top:130.347cqw;width:40.486cqw;height:22.778cqw;overflow:hidden}
+.e3l{left:-0.069cqw;top:166.944cqw;width:33.056cqw;height:12.847cqw;background:rgba(171,193,120,1)}
+.e3m{left:32.986cqw;top:166.944cqw;width:33.889cqw;height:12.847cqw;background:rgba(221,227,181,1)}
+.e3n{left:66.875cqw;top:166.944cqw;width:33.056cqw;height:12.847cqw;background:rgba(169,132,103,1)}
+.e3o{left:7.014cqw;top:69.514cqw;width:45.347cqw;height:31.25cqw;font:600 2.222cqw/2.778cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:left;white-space:pre-wrap;white-space:pre;line-height:2.778cqw}
+.e3p{left:3.056cqw;top:50.625cqw;width:92.361cqw;height:2.083cqw;font:600 2.222cqw/1.806cqw 'Baloo 2',sans-serif;color:rgba(239,233,210,1);text-align:left;white-space:nowrap;white-space:pre;line-height:1.806cqw}
+.e3q{left:7.014cqw;top:62.847cqw;width:22.292cqw;height:5.556cqw;font:400 4.444cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:left;white-space:nowrap;white-space:pre;line-height:4.444cqw}
+.e3r{left:1.319cqw;top:170.972cqw;width:30.278cqw;height:5.556cqw;font:400 2.778cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(221,227,181,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:2.778cqw}
+.e3s{left:34.097cqw;top:171.806cqw;width:30.972cqw;height:2.708cqw;font:400 2.778cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(169,132,103,1);text-align:center;white-space:nowrap;white-space:pre;line-height:2.778cqw}
+.e3t{left:67.5cqw;top:166.944cqw;width:31.111cqw;height:12.847cqw;font:400 2.778cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(171,193,120,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:2.778cqw;display:flex;flex-direction:column;justify-content:center}
+.e3u{position:absolute;width:100.12%;height:99.48%;left:-0.06%;top:0.52%}
+.e3v{left:54.236cqw;top:69.514cqw;width:44.653cqw;height:25.278cqw;overflow:hidden}
+.e3w{left:62.569cqw;top:98.611cqw;width:25.903cqw;height:3.472cqw;font:400 2.222cqw/1 'Cherry Bomb One',sans-serif;--c:rgba(239,233,210,1);--h:rgba(171,193,120,1);background:rgba(169,132,103,1);border-radius:99px}
+.e3x{left:-0.069cqw;top:191.389cqw;width:100cqw;height:16.042cqw}
+.e3y{left:10.417cqw;top:184.167cqw;width:19.722cqw;height:2.847cqw;font:600 1.481cqw/1 'Baloo 2',sans-serif;--c:#6b584c;--h:#abc178}
+.e3z{aspect-ratio:375/2190;background:rgba(255,255,255,1)}
+.e40{left:0cqw;top:-50.667cqw;width:100cqw;height:650.933cqw;background:rgba(239,233,210,1)}
+.e41{left:0cqw;top:513.067cqw;width:100cqw;height:14.667cqw;background:rgba(169,132,103,1)}
+.e42{left:9.067cqw;top:513.067cqw;width:82.133cqw;height:14.667cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(171,193,120,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:6.4cqw;display:flex;flex-direction:column;justify-content:center}
+.e43{left:0cqw;top:498.4cqw;width:100cqw;height:14.667cqw;background:rgba(221,227,181,1)}
+.e44{left:0cqw;top:483.733cqw;width:100cqw;height:14.667cqw;background:rgba(171,193,120,1)}
+.e45{left:5.867cqw;top:486.933cqw;width:88.533cqw;height:8.533cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(221,227,181,1);text-align:center;white-space:nowrap;white-space:pre;line-height:6.4cqw}
+.e46{left:0cqw;top:0cqw;width:100cqw;height:143.2cqw;background:rgba(107,88,76,1)}
+.e47{left:4cqw;top:125.333cqw;width:91.733cqw;height:9.867cqw;font:600 4.267cqw/6.933cqw 'Baloo 2',sans-serif;color:rgba(239,233,210,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:6.933cqw}
+.e48{left:4cqw;top:58.133cqw;width:64.267cqw;height:8.8cqw;font:400 12.8cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(239,233,210,1);text-align:left;white-space:nowrap;white-space:pre;line-height:12.8cqw}
+.e49{left:5.067cqw;top:70.933cqw;width:63.2cqw;height:6.4cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(239,233,210,1);text-align:left;white-space:nowrap;white-space:pre;line-height:6.4cqw}
+.e4a{left:4cqw;top:153.333cqw;width:35.733cqw;height:11.733cqw;font:400 8.533cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:left;white-space:nowrap;white-space:pre;line-height:8.533cqw}
+.e4b{left:4cqw;top:168cqw;width:92.267cqw;height:35.467cqw;font:600 4.267cqw/5.333cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:left;white-space:pre-wrap;white-space:pre;line-height:5.333cqw}
+.e4c{left:50.133cqw;top:236.267cqw;width:40.533cqw;height:6.667cqw;font:400 4.533cqw/1 'Cherry Bomb One',sans-serif;--c:rgba(171,193,120,1);--h:#abc178;--c:#efe9d2;background:rgba(171,193,120,1);border-radius:99px}
+.e4d{left:1.6cqw;top:498.4cqw;width:96.8cqw;height:14.4cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(169,132,103,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:6.4cqw;display:flex;flex-direction:column;justify-content:center}
+.e4e{left:0cqw;top:544.8cqw;width:100.267cqw;height:39.2cqw}
+.e4f{left:42.933cqw;top:201.867cqw;width:53.867cqw;height:30.4cqw;overflow:hidden}
+.e4g{left:3.733cqw;top:201.867cqw;width:38.933cqw;height:65.067cqw;font:600 4.267cqw/5.333cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:left;white-space:pre-wrap;white-space:pre;line-height:5.333cqw}
+.e4h{left:4cqw;top:250.667cqw;width:91.467cqw;height:51.2cqw;overflow:hidden}
+.e4i{position:absolute;width:100.07%;height:99.87%;left:0.02%;top:0.07%}
+.e4j{left:4cqw;top:427.467cqw;width:91.467cqw;height:52cqw;overflow:hidden}
+.e4k{left:4cqw;top:308.8cqw;width:91.467cqw;height:51.733cqw;overflow:hidden}
+.e4l{left:4cqw;top:368.267cqw;width:91.467cqw;height:51.467cqw;overflow:hidden}
+.e4m{left:5.867cqw;top:532.8cqw;width:47.467cqw;height:6.933cqw}
+.e4n{aspect-ratio:1440/3487;background:rgba(239,233,210,1)}
+.e4o{position:absolute;width:92.01%;height:93.17%;left:3.44%;top:3.49%}
+.e4p{left:7.014cqw;top:91.667cqw;width:26.806cqw;height:37.431cqw;overflow:hidden}
+.e4q{left:35.556cqw;top:91.667cqw;width:26.806cqw;height:37.431cqw;overflow:hidden}
+.e4r{left:64.097cqw;top:91.667cqw;width:26.806cqw;height:37.431cqw;overflow:hidden}
+.e4s{left:7.014cqw;top:129.097cqw;width:26.806cqw;height:37.431cqw;overflow:hidden}
+.e4t{left:7.014cqw;top:166.528cqw;width:26.806cqw;height:37.431cqw;overflow:hidden}
+.e4u{left:35cqw;top:174.722cqw;width:13.889cqw;height:19.375cqw;overflow:hidden}
+.e4v{left:49.375cqw;top:174.722cqw;width:13.889cqw;height:19.375cqw;overflow:hidden}
+.e4w{left:63.75cqw;top:174.722cqw;width:13.819cqw;height:19.306cqw;overflow:hidden}
+.e4x{left:78.056cqw;top:174.722cqw;width:13.819cqw;height:19.306cqw;overflow:hidden}
+.e4y{left:35.556cqw;top:129.097cqw;width:26.806cqw;height:37.431cqw;overflow:hidden}
+.e4z{left:64.097cqw;top:129.097cqw;width:26.806cqw;height:37.431cqw;overflow:hidden}
+.e50{left:0;top:0;width:100%;height:100%;background:rgba(1,0,9,0.44);pointer-events:none}
+.e51{left:0cqw;top:6.667cqw;width:100cqw;height:41.042cqw;border:0.069cqw solid rgba(0,0,0,1);overflow:hidden}
+.e52{left:7.083cqw;top:16.042cqw;width:88.75cqw;height:8.889cqw;font:400 8.889cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(239,233,210,1);text-align:left;white-space:nowrap;white-space:pre;line-height:8.889cqw}
+.e53{left:7.014cqw;top:69.514cqw;width:45.347cqw;height:17.361cqw;font:600 2.222cqw/2.778cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:left;white-space:pre-wrap;white-space:pre;line-height:2.778cqw}
+.e54{left:3.056cqw;top:50.625cqw;width:89.861cqw;height:2.083cqw;font:600 2.222cqw/1.806cqw 'Baloo 2',sans-serif;color:rgba(239,233,210,1);text-align:left;white-space:nowrap;white-space:pre;line-height:1.806cqw}
+.e55{position:absolute;width:100.00%;height:102.18%;left:0.00%;top:-2.29%}
+.e56{left:61.528cqw;top:60.694cqw;width:29.514cqw;height:29.028cqw;overflow:hidden}
+.e57{left:47.708cqw;top:195.972cqw;width:32.778cqw;height:3.264cqw;font:400 3.333cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:left;white-space:nowrap;white-space:pre;line-height:3.333cqw}
+.e58{left:0cqw;top:205.903cqw;width:49.375cqw;height:8.472cqw;background:rgba(171,193,120,1)}
+.e59{left:4.061cqw;top:3.811cqw;width:0.879cqw;height:1.193cqw}
+.e5a{left:0.967cqw;top:0.962cqw;width:6.33cqw;height:6.341cqw}
+.e5b{left:20.417cqw;top:205.903cqw;width:8.264cqw;height:8.264cqw;overflow:hidden}
+.e5c{left:49.375cqw;top:205.903cqw;width:50.625cqw;height:8.472cqw;background:rgba(221,227,181,1)}
+.e5d{left:70.903cqw;top:206.111cqw;width:7.639cqw;height:8.333cqw;overflow:hidden}
+.e5e{left:0cqw;top:226.111cqw;width:100cqw;height:16.042cqw}
+.e5f{left:10.556cqw;top:218.681cqw;width:19.722cqw;height:2.847cqw;font:600 1.481cqw/1 'Baloo 2',sans-serif;--c:#6b584c;--h:#abc178}
+.e5g{aspect-ratio:375/4741;background:rgba(255,255,255,1)}
+.e5h{left:0cqw;top:0cqw;width:100cqw;height:1270.933cqw;background:rgba(239,233,210,1)}
+.e5i{left:6.667cqw;top:1066.933cqw;width:42.133cqw;height:58.4cqw;overflow:hidden}
+.e5j{left:50.4cqw;top:1066.933cqw;width:41.867cqw;height:58.4cqw;overflow:hidden}
+.e5k{left:6.667cqw;top:1125.333cqw;width:41.6cqw;height:58.4cqw;overflow:hidden}
+.e5l{left:50.4cqw;top:1125.333cqw;width:41.867cqw;height:58.4cqw;overflow:hidden}
+.e5m{position:absolute;width:155.50%;height:100.00%;left:0.03%;top:-0.02%}
+.e5n{left:4cqw;top:58.133cqw;width:96cqw;height:8.8cqw;font:400 11.467cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(239,233,210,1);text-align:left;white-space:nowrap;white-space:pre;line-height:11.467cqw}
+.e5o{left:4cqw;top:168cqw;width:93.6cqw;height:32cqw;font:600 4.267cqw/5.333cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:left;white-space:pre-wrap;white-space:pre;line-height:5.333cqw}
+.e5p{left:-0.267cqw;top:1225.067cqw;width:100.267cqw;height:39.2cqw}
+.e5q{left:5.333cqw;top:202.667cqw;width:89.333cqw;height:125.867cqw;overflow:hidden}
+.e5r{left:5.333cqw;top:324.533cqw;width:89.333cqw;height:124cqw;overflow:hidden}
+.e5s{left:5.333cqw;top:444.533cqw;width:89.333cqw;height:125.6cqw;overflow:hidden}
+.e5t{left:5.333cqw;top:566.133cqw;width:89.333cqw;height:125.333cqw;overflow:hidden}
+.e5u{left:5.333cqw;top:929.067cqw;width:89.333cqw;height:125.6cqw;overflow:hidden}
+.e5v{left:5.333cqw;top:687.733cqw;width:89.333cqw;height:124cqw;overflow:hidden}
+.e5w{left:5.333cqw;top:807.467cqw;width:89.333cqw;height:125.6cqw;overflow:hidden}
+.e5x{left:8.8cqw;top:1058.667cqw;width:82.4cqw;height:11.733cqw;font:400 8cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:8cqw}
+.e5y{left:6.667cqw;top:1210.667cqw;width:47.467cqw;height:6.933cqw}
+.e5z{left:0cqw;top:1189.6cqw;width:50.4cqw;height:11.467cqw;background:rgba(171,193,120,1)}
+.e60{left:5.766cqw;top:5.411cqw;width:1.248cqw;height:1.694cqw}
+.e61{left:1.373cqw;top:1.366cqw;width:8.988cqw;height:9.003cqw}
+.e62{left:19.2cqw;top:1189.333cqw;width:11.733cqw;height:11.733cqw;overflow:hidden}
+.e63{left:50.4cqw;top:1189.6cqw;width:49.6cqw;height:11.467cqw;background:rgba(221,227,181,1)}
+.e64{left:1.067cqw;top:1.227cqw;width:9.018cqw;height:9.302cqw}
+.e65{left:69.867cqw;top:1189.6cqw;width:10.667cqw;height:12.267cqw;overflow:hidden}
+.e66{aspect-ratio:1440/3434;background:rgba(239,233,210,1)}
+.e67{position:absolute;width:195.58%;height:194.60%;left:2.41%;top:-97.86%}
+.e68{left:6.389cqw;top:133.264cqw;width:34.306cqw;height:24.444cqw;overflow:hidden}
+.e69{position:absolute;width:194.80%;height:194.60%;left:-97.60%;top:-97.86%}
+.e6a{left:42.222cqw;top:133.264cqw;width:34.653cqw;height:24.583cqw;overflow:hidden}
+.e6b{position:absolute;width:194.80%;height:194.60%;left:2.60%;top:2.74%}
+.e6c{left:76.875cqw;top:131.389cqw;width:34.653cqw;height:24.583cqw;transform-origin:0 0;transform:matrix(-1.0000,0.0000,-0.0000,-1.0000,0,0);overflow:hidden}
+.e6d{position:absolute;width:194.80%;height:194.60%;left:-97.45%;top:2.67%}
+.e6e{left:40.694cqw;top:131.389cqw;width:34.653cqw;height:24.583cqw;transform-origin:0 0;transform:matrix(-1.0000,0.0000,-0.0000,-1.0000,0,0);overflow:hidden}
+.e6f{left:0cqw;top:202.778cqw;width:33.056cqw;height:8.472cqw;background:rgba(171,193,120,1)}
+.e6g{left:33.056cqw;top:202.778cqw;width:33.889cqw;height:8.472cqw;background:rgba(221,227,181,1)}
+.e6h{left:66.944cqw;top:202.778cqw;width:33.056cqw;height:8.472cqw;background:rgba(169,132,103,1)}
+.e6i{position:absolute;width:100.00%;height:137.06%;left:0.01%;top:-0.02%}
+.e6j{left:0;top:0;width:100%;height:100%;background:rgba(0,0,9,0.44);pointer-events:none}
+.e6k{left:7.014cqw;top:69.514cqw;width:45.347cqw;height:34.028cqw;font:600 2.222cqw/2.778cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:left;white-space:pre-wrap;white-space:pre;line-height:2.778cqw}
+.e6l{position:absolute;width:92.94%;height:96.81%;left:3.10%;top:1.60%}
+.e6m{left:60.903cqw;top:61.458cqw;width:32.014cqw;height:43.472cqw;overflow:hidden}
+.e6n{left:78.264cqw;top:106.806cqw;width:18.125cqw;height:24.583cqw;overflow:hidden}
+.e6o{left:78.403cqw;top:133.125cqw;width:18.125cqw;height:24.583cqw;overflow:hidden}
+.e6p{left:11.806cqw;top:202.986cqw;width:8.264cqw;height:8.264cqw;overflow:hidden}
+.e6q{left:3.384cqw;top:3.155cqw;width:0.655cqw;height:1.106cqw}
+.e6r{left:45.694cqw;top:203.194cqw;width:8.264cqw;height:8.264cqw;overflow:hidden}
+.e6s{left:80.208cqw;top:203.125cqw;width:7.639cqw;height:8.333cqw;overflow:hidden}
+.e6t{left:0cqw;top:222.431cqw;width:100cqw;height:16.042cqw}
+.e6u{left:10.556cqw;top:215cqw;width:19.722cqw;height:2.847cqw;font:600 1.481cqw/1 'Baloo 2',sans-serif;--c:#6b584c;--h:#abc178}
+.e6v{position:absolute;width:102.45%;height:103.08%;left:-2.45%;top:-3.17%}
+.e6w{left:6.389cqw;top:162.569cqw;width:24.792cqw;height:35.347cqw;overflow:hidden}
+.e6x{position:absolute;width:112.57%;height:103.08%;left:-7.81%;top:-1.51%}
+.e6y{left:45.972cqw;top:162.569cqw;width:22.639cqw;height:35.347cqw;overflow:hidden}
+.e6z{position:absolute;width:104.18%;height:104.37%;left:-1.74%;top:-2.08%}
+.e70{left:31.181cqw;top:162.569cqw;width:14.792cqw;height:12.153cqw;overflow:hidden}
+.e71{position:absolute;width:100.21%;height:104.37%;left:-0.09%;top:-2.08%}
+.e72{left:31.181cqw;top:174.722cqw;width:14.792cqw;height:11.597cqw;overflow:hidden}
+.e73{left:31.181cqw;top:186.319cqw;width:14.792cqw;height:11.597cqw;overflow:hidden}
+.e74{position:absolute;width:103.53%;height:100.00%;left:0.07%;top:0.00%}
+.e75{left:68.611cqw;top:162.569cqw;width:27.361cqw;height:35.347cqw;overflow:hidden}
+.e76{aspect-ratio:375/3174;background:rgba(255,255,255,1)}
+.e77{left:0cqw;top:0.533cqw;width:100cqw;height:865.333cqw;background:rgba(239,233,210,1)}
+.e78{left:0cqw;top:807.2cqw;width:100.267cqw;height:39.2cqw}
+.e79{left:5.6cqw;top:617.6cqw;width:31.2cqw;height:44.267cqw;overflow:hidden}
+.e7a{left:5.067cqw;top:701.867cqw;width:39.733cqw;height:62.4cqw;overflow:hidden}
+.e7b{left:38.4cqw;top:617.6cqw;width:43.733cqw;height:36.267cqw;overflow:hidden}
+.e7c{left:52.267cqw;top:655.2cqw;width:44cqw;height:34.667cqw;overflow:hidden}
+.e7d{left:5.6cqw;top:665.067cqw;width:45.6cqw;height:35.2cqw;overflow:hidden}
+.e7e{left:44.8cqw;top:701.867cqw;width:48.8cqw;height:62.4cqw;overflow:hidden}
+.e7f{left:2.667cqw;top:407.733cqw;width:93.333cqw;height:66.4cqw;overflow:hidden}
+.e7g{left:5.333cqw;top:477.867cqw;width:93.067cqw;height:65.867cqw;overflow:hidden}
+.e7h{left:98.667cqw;top:405.867cqw;width:94.133cqw;height:66.667cqw;transform-origin:0 0;transform:matrix(-1.0000,0.0000,-0.0000,-1.0000,0,0);overflow:hidden}
+.e7i{left:96.267cqw;top:337.333cqw;width:94.4cqw;height:66.933cqw;transform-origin:0 0;transform:matrix(-1.0000,0.0000,-0.0000,-1.0000,0,0);overflow:hidden}
+.e7j{left:3.2cqw;top:550.4cqw;width:46.133cqw;height:62.933cqw;overflow:hidden}
+.e7k{left:51.2cqw;top:550.4cqw;width:45.6cqw;height:62.933cqw;overflow:hidden}
+.e7l{left:66.933cqw;top:771.467cqw;width:33.067cqw;height:14.667cqw;background:rgba(169,132,103,1)}
+.e7m{left:76.267cqw;top:770.933cqw;width:14.933cqw;height:16.267cqw;overflow:hidden}
+.e7n{left:33.6cqw;top:771.467cqw;width:33.333cqw;height:14.667cqw;background:rgba(221,227,181,1)}
+.e7o{left:6.334cqw;top:5.906cqw;width:1.226cqw;height:2.07cqw}
+.e7p{left:1.81cqw;top:1.8cqw;width:11.847cqw;height:11.867cqw}
+.e7q{left:42.4cqw;top:770.933cqw;width:15.467cqw;height:15.467cqw;overflow:hidden}
+.e7r{left:0cqw;top:771.2cqw;width:33.6cqw;height:14.667cqw;background:rgba(171,193,120,1)}
+.e7s{left:4cqw;top:192.267cqw;width:38.933cqw;height:75.733cqw;font:600 4.267cqw/5.333cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:left;white-space:pre-wrap;white-space:pre;line-height:5.333cqw}
+.e7t{left:7.207cqw;top:6.763cqw;width:1.56cqw;height:2.117cqw}
+.e7u{left:1.716cqw;top:1.707cqw;width:11.235cqw;height:11.253cqw}
+.e7v{left:8.8cqw;top:771.2cqw;width:14.667cqw;height:14.667cqw;overflow:hidden}
+.e7w{left:4cqw;top:168cqw;width:92.267cqw;height:24.267cqw;font:600 4.267cqw/5.333cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:left;white-space:pre-wrap;white-space:pre;line-height:5.333cqw}
+.e7x{left:46.667cqw;top:194.933cqw;width:49.6cqw;height:70.4cqw;overflow:hidden}
+.e7y{left:5.067cqw;top:793.333cqw;width:47.467cqw;height:6.933cqw}
+.e7z{aspect-ratio:1440/15914;background:rgba(239,233,210,1)}
+.e80{position:absolute;width:100.00%;height:100.00%;left:-0.00%;top:0.07%}
+.e81{left:7.153cqw;top:406.458cqw;width:35.139cqw;height:35.139cqw;overflow:hidden}
+.e82{left:7.153cqw;top:365.833cqw;width:35.139cqw;height:35.139cqw;overflow:hidden}
+.e83{left:7.153cqw;top:801.597cqw;width:35.139cqw;height:35.139cqw;overflow:hidden}
+.e84{left:7.083cqw;top:1027.847cqw;width:35.139cqw;height:35.139cqw;overflow:hidden}
+.e85{left:7.153cqw;top:551.806cqw;width:35.139cqw;height:35.139cqw;overflow:hidden}
+.e86{left:7.153cqw;top:180.069cqw;width:35.139cqw;height:35.139cqw;overflow:hidden}
+.e87{left:7.083cqw;top:139.444cqw;width:35.139cqw;height:35.139cqw;overflow:hidden}
+.e88{left:7.083cqw;top:272.917cqw;width:35.208cqw;height:35.208cqw;overflow:hidden}
+.e89{position:absolute;width:123.52%;height:149.96%;left:-13.94%;top:-19.00%}
+.e8a{left:7.153cqw;top:894.514cqw;width:35.139cqw;height:23.056cqw;overflow:hidden}
+.e8b{left:55.486cqw;top:60.069cqw;width:21.944cqw;height:21.944cqw}
+.e8c{position:absolute;width:100.00%;height:243.65%;left:-0.02%;top:-58.87%}
+.e8d{left:7.014cqw;top:69.514cqw;width:85.903cqw;height:21.597cqw;font:600 2.222cqw/2.778cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:left;white-space:pre-wrap;white-space:pre;line-height:2.778cqw}
+.e8e{left:49.306cqw;top:86.458cqw;width:43.611cqw;height:5.556cqw;font:400 4.444cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:4.444cqw}
+.e8f{left:50cqw;top:139.444cqw;width:43.611cqw;height:5.556cqw;font:400 4.444cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:4.444cqw}
+.e8g{left:50cqw;top:180.069cqw;width:43.611cqw;height:5.556cqw;font:400 4.444cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:4.444cqw}
+.e8h{left:50cqw;top:220.694cqw;width:43.611cqw;height:5.556cqw;font:400 4.444cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:4.444cqw}
+.e8i{left:50cqw;top:272.917cqw;width:43.611cqw;height:5.556cqw;font:400 4.444cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:4.444cqw}
+.e8j{left:50cqw;top:313.611cqw;width:43.611cqw;height:5.556cqw;font:400 4.444cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:4.444cqw}
+.e8k{left:50cqw;top:365.833cqw;width:43.611cqw;height:5.556cqw;font:400 4.444cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:4.444cqw}
+.e8l{left:50cqw;top:406.458cqw;width:43.611cqw;height:5.556cqw;font:400 4.444cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:4.444cqw}
+.e8m{left:50cqw;top:447.083cqw;width:43.611cqw;height:5.556cqw;font:400 4.444cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:4.444cqw}
+.e8n{left:50cqw;top:499.444cqw;width:43.611cqw;height:5.556cqw;font:400 4.444cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:4.444cqw}
+.e8o{left:50cqw;top:504.028cqw;width:43.611cqw;height:5.556cqw;font:400 4.444cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:4.444cqw}
+.e8p{left:50cqw;top:551.806cqw;width:43.611cqw;height:5.556cqw;font:400 4.444cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:4.444cqw}
+.e8q{left:50cqw;top:592.431cqw;width:43.611cqw;height:5.556cqw;font:400 4.444cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:4.444cqw}
+.e8r{left:50cqw;top:697.083cqw;width:43.611cqw;height:5.556cqw;font:400 4.444cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:4.444cqw}
+.e8s{left:50cqw;top:749.306cqw;width:43.611cqw;height:8.889cqw;font:400 4.444cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:4.444cqw}
+.e8t{left:50cqw;top:923.056cqw;width:43.611cqw;height:4.444cqw;font:400 4.444cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:4.444cqw}
+.e8u{left:50cqw;top:975.486cqw;width:43.611cqw;height:8.889cqw;font:400 4.444cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:4.444cqw}
+.e8v{left:45.069cqw;top:1027.847cqw;width:52.431cqw;height:4.444cqw;font:400 4.444cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:4.444cqw}
+.e8w{left:46.528cqw;top:894.514cqw;width:51.528cqw;height:8.889cqw;font:400 4.444cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:4.444cqw}
+.e8x{left:50cqw;top:842.222cqw;width:45.625cqw;height:4.444cqw;font:400 4.444cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:4.444cqw}
+.e8y{left:45.069cqw;top:801.597cqw;width:54.306cqw;height:4.444cqw;font:400 4.444cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:4.444cqw}
+.e8z{left:47.639cqw;top:644.792cqw;width:47.222cqw;height:5.556cqw;font:400 4.444cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:4.444cqw}
+.e90{position:absolute;width:99.93%;height:100.00%;left:0.03%;top:0.00%}
+.e91{left:7.153cqw;top:697.083cqw;width:35.139cqw;height:46.736cqw;overflow:hidden}
+.e92{left:7.153cqw;top:644.792cqw;width:35.139cqw;height:46.806cqw;overflow:hidden}
+.e93{left:50.694cqw;top:664.861cqw;width:20.069cqw;height:26.736cqw;overflow:hidden}
+.e94{left:71.458cqw;top:664.861cqw;width:20.069cqw;height:26.736cqw;overflow:hidden}
+.e95{left:50.694cqw;top:769.375cqw;width:20.069cqw;height:26.736cqw}
+.e96{left:50.694cqw;top:717.083cqw;width:20.069cqw;height:26.736cqw;overflow:hidden}
+.e97{left:71.458cqw;top:717.083cqw;width:20.069cqw;height:26.736cqw;overflow:hidden}
+.e98{left:7.153cqw;top:923.056cqw;width:35.208cqw;height:46.944cqw;overflow:hidden}
+.e99{left:7.153cqw;top:313.611cqw;width:35.139cqw;height:46.736cqw;overflow:hidden}
+.e9a{position:absolute;width:110.01%;height:110.09%;left:-3.27%;top:-4.01%}
+.e9b{left:7.153cqw;top:749.306cqw;width:35.139cqw;height:46.806cqw;overflow:hidden}
+.e9c{position:absolute;width:118.97%;height:119.06%;left:-9.47%;top:-6.02%}
+.e9d{left:7.153cqw;top:842.222cqw;width:35.139cqw;height:46.806cqw;overflow:hidden}
+.e9e{position:absolute;width:111.72%;height:111.79%;left:-5.65%;top:-3.84%}
+.e9f{left:7.153cqw;top:592.431cqw;width:35.139cqw;height:46.875cqw;overflow:hidden}
+.e9g{left:7.153cqw;top:499.444cqw;width:35.139cqw;height:46.875cqw;overflow:hidden}
+.e9h{left:50.694cqw;top:519.583cqw;width:20cqw;height:26.736cqw;overflow:hidden}
+.e9i{left:71.528cqw;top:519.583cqw;width:20cqw;height:26.736cqw;overflow:hidden}
+.e9j{left:7.083cqw;top:220.694cqw;width:35.069cqw;height:46.736cqw;overflow:hidden}
+.e9k{left:7.153cqw;top:447.083cqw;width:35.139cqw;height:46.875cqw;overflow:hidden}
+.e9l{left:71.458cqw;top:467.222cqw;width:20.069cqw;height:26.736cqw;overflow:hidden}
+.e9m{left:50.694cqw;top:467.222cqw;width:20.069cqw;height:26.736cqw;overflow:hidden}
+.e9n{left:7.153cqw;top:86.458cqw;width:35.139cqw;height:46.736cqw;overflow:hidden}
+.e9o{left:7.153cqw;top:975.486cqw;width:35.208cqw;height:46.875cqw;overflow:hidden}
+.e9p{left:0cqw;top:1071.389cqw;width:33.056cqw;height:8.472cqw;background:rgba(171,193,120,1)}
+.e9q{left:33.056cqw;top:1071.389cqw;width:33.889cqw;height:8.472cqw;background:rgba(221,227,181,1)}
+.e9r{left:66.944cqw;top:1071.389cqw;width:33.056cqw;height:8.472cqw;background:rgba(169,132,103,1)}
+.e9s{left:80.208cqw;top:1071.736cqw;width:7.639cqw;height:8.333cqw;overflow:hidden}
+.e9t{left:47.083cqw;top:1072.014cqw;width:7.153cqw;height:7.153cqw;overflow:hidden}
+.e9u{left:1.389cqw;top:1074.583cqw;width:30.278cqw;height:2.708cqw;font:400 2.778cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(221,227,181,1);text-align:center;white-space:nowrap;white-space:pre;line-height:2.778cqw}
+.e9v{left:0cqw;top:1089.097cqw;width:100cqw;height:16.042cqw}
+.e9w{left:10.278cqw;top:1083.056cqw;width:19.722cqw;height:2.847cqw;font:600 1.481cqw/1 'Baloo 2',sans-serif;--c:#6b584c;--h:#abc178}
+.e9x{left:72.5cqw;top:381.944cqw;width:19.028cqw;height:19.028cqw;overflow:hidden}
+.e9y{left:50.694cqw;top:817.708cqw;width:19.028cqw;height:19.028cqw;overflow:hidden}
+.e9z{left:72.5cqw;top:817.708cqw;width:19.028cqw;height:19.028cqw;overflow:hidden}
+.ea0{left:50.694cqw;top:943.264cqw;width:20.069cqw;height:26.736cqw;overflow:hidden}
+.ea1{left:71.458cqw;top:943.264cqw;width:20.069cqw;height:26.736cqw;overflow:hidden}
+.ea2{left:50.694cqw;top:995.625cqw;width:20.069cqw;height:26.736cqw;overflow:hidden}
+.ea3{left:71.458cqw;top:995.625cqw;width:20.069cqw;height:26.736cqw;overflow:hidden}
+.ea4{left:50.694cqw;top:1043.958cqw;width:19.028cqw;height:19.028cqw;overflow:hidden}
+.ea5{left:72.5cqw;top:1043.958cqw;width:19.028cqw;height:19.028cqw;overflow:hidden}
+.ea6{left:50.694cqw;top:567.917cqw;width:19.028cqw;height:19.028cqw;overflow:hidden}
+.ea7{left:72.5cqw;top:567.917cqw;width:19.028cqw;height:19.028cqw;overflow:hidden}
+.ea8{left:50.694cqw;top:422.569cqw;width:19.028cqw;height:19.028cqw;overflow:hidden}
+.ea9{left:72.5cqw;top:422.569cqw;width:19.028cqw;height:19.028cqw;overflow:hidden}
+.eaa{left:50.694cqw;top:381.944cqw;width:19.028cqw;height:19.028cqw;overflow:hidden}
+.eab{left:72.5cqw;top:289.097cqw;width:19.028cqw;height:19.028cqw;overflow:hidden}
+.eac{left:50.694cqw;top:289.097cqw;width:19.028cqw;height:19.028cqw;overflow:hidden}
+.ead{left:72.5cqw;top:196.181cqw;width:19.028cqw;height:19.028cqw;overflow:hidden}
+.eae{left:50.694cqw;top:196.181cqw;width:19.028cqw;height:19.028cqw;overflow:hidden}
+.eaf{left:72.5cqw;top:155.556cqw;width:19.028cqw;height:19.028cqw;overflow:hidden}
+.eag{left:50.694cqw;top:155.556cqw;width:19.028cqw;height:19.028cqw;overflow:hidden}
+.eah{left:71.458cqw;top:333.611cqw;width:20.069cqw;height:26.736cqw;overflow:hidden}
+.eai{left:50.694cqw;top:333.611cqw;width:20.069cqw;height:26.736cqw;overflow:hidden}
+.eaj{left:71.458cqw;top:240.694cqw;width:20.069cqw;height:26.736cqw;overflow:hidden}
+.eak{left:50.694cqw;top:240.694cqw;width:20.069cqw;height:26.736cqw;overflow:hidden}
+.eal{left:71.458cqw;top:106.458cqw;width:20.069cqw;height:26.736cqw;overflow:hidden}
+.eam{left:50.694cqw;top:106.458cqw;width:20.069cqw;height:26.736cqw;overflow:hidden}
+.ean{left:50.694cqw;top:145cqw;width:40.833cqw;height:7.639cqw;font:600 2.222cqw/2.778cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:2.778cqw}
+.eao{left:50.694cqw;top:95cqw;width:40.833cqw;height:7.639cqw;font:600 2.222cqw/2.778cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:2.778cqw}
+.eap{left:51.042cqw;top:187.083cqw;width:40.833cqw;height:7.639cqw;font:600 2.222cqw/2.778cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:2.778cqw}
+.eaq{left:50.694cqw;top:231.736cqw;width:40.833cqw;height:2.778cqw;font:600 2.222cqw/2.778cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:2.778cqw}
+.ear{left:50.694cqw;top:281.042cqw;width:40.833cqw;height:5.556cqw;font:600 2.222cqw/2.778cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:2.778cqw}
+.eas{left:50.694cqw;top:324.653cqw;width:40.833cqw;height:2.778cqw;font:600 2.222cqw/2.778cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:2.778cqw}
+.eat{left:50.694cqw;top:375.278cqw;width:40.833cqw;height:2.778cqw;font:600 2.222cqw/2.778cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:2.778cqw}
+.eau{left:50.694cqw;top:413.472cqw;width:40.833cqw;height:7.639cqw;font:600 2.222cqw/2.778cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:2.778cqw}
+.eav{left:50.694cqw;top:454.097cqw;width:40.833cqw;height:11.111cqw;font:600 2.222cqw/2.778cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:2.778cqw}
+.eaw{left:50.694cqw;top:509.583cqw;width:40.833cqw;height:7.639cqw;font:600 2.222cqw/2.778cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:2.778cqw}
+.eax{left:50.694cqw;top:558.819cqw;width:40.833cqw;height:7.639cqw;font:600 2.222cqw/2.778cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:2.778cqw}
+.eay{left:50.694cqw;top:600.556cqw;width:40.833cqw;height:7.639cqw;font:600 2.222cqw/2.778cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:2.778cqw}
+.eaz{left:50.694cqw;top:652.292cqw;width:40.833cqw;height:7.639cqw;font:600 2.222cqw/2.778cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:2.778cqw}
+.eb0{left:50.347cqw;top:702.639cqw;width:40.833cqw;height:13.889cqw;font:600 2.222cqw/2.778cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:2.778cqw}
+.eb1{left:50.694cqw;top:761.528cqw;width:40.833cqw;height:2.778cqw;font:600 2.222cqw/2.778cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:2.778cqw}
+.eb2{left:49.306cqw;top:807.917cqw;width:43.611cqw;height:7.639cqw;font:600 2.222cqw/2.778cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:2.778cqw}
+.eb3{left:50.694cqw;top:932.222cqw;width:40.833cqw;height:5.556cqw;font:600 2.222cqw/2.778cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:2.778cqw}
+.eb4{left:50.694cqw;top:987.361cqw;width:40.833cqw;height:5.556cqw;font:600 2.222cqw/2.778cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:2.778cqw}
+.eb5{left:50.694cqw;top:1034.583cqw;width:40.833cqw;height:7.639cqw;font:600 2.222cqw/2.778cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:2.778cqw}
+.eb6{left:50.556cqw;top:865.625cqw;width:40.833cqw;height:2.778cqw;font:600 2.222cqw/2.778cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:2.778cqw}
+.eb7{left:59.583cqw;top:907.5cqw;width:23.681cqw;height:11.528cqw;font:600 2.222cqw/2.778cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:2.778cqw}
+.eb8{position:absolute;width:127.43%;height:159.64%;left:-15.27%;top:-30.41%}
+.eb9{left:61.042cqw;top:610.833cqw;width:20.069cqw;height:28.472cqw;overflow:hidden}
+.eba{position:absolute;width:111.15%;height:140.43%;left:-3.72%;top:-25.33%}
+.ebb{left:50.764cqw;top:769.375cqw;width:18.958cqw;height:26.736cqw;overflow:hidden}
+.ebc{position:absolute;width:114.69%;height:144.91%;left:-7.04%;top:-24.08%}
+.ebd{left:72.569cqw;top:769.375cqw;width:18.958cqw;height:26.736cqw;overflow:hidden}
+.ebe{aspect-ratio:375/11985;background:rgba(255,255,255,1)}
+.ebf{left:0cqw;top:2.933cqw;width:100cqw;height:3193.067cqw;background:rgba(239,233,210,1)}
+.ebg{left:66.933cqw;top:3122.933cqw;width:33.067cqw;height:14.667cqw;background:rgba(169,132,103,1)}
+.ebh{left:76.267cqw;top:3122.4cqw;width:14.933cqw;height:16.267cqw;overflow:hidden}
+.ebi{left:33.6cqw;top:3122.933cqw;width:33.333cqw;height:14.667cqw;background:rgba(221,227,181,1)}
+.ebj{left:0cqw;top:3122.667cqw;width:33.6cqw;height:14.667cqw;background:rgba(171,193,120,1)}
+.ebk{left:9.6cqw;top:3030.667cqw;width:81.867cqw;height:81.867cqw;overflow:hidden}
+.ebl{left:9.6cqw;top:2885.333cqw;width:81.867cqw;height:109.067cqw;overflow:hidden}
+.ebm{left:9.6cqw;top:2637.6cqw;width:81.867cqw;height:53.6cqw;overflow:hidden}
+.ebn{left:9.6cqw;top:2731.733cqw;width:81.867cqw;height:109.067cqw;overflow:hidden}
+.ebo{left:9.6cqw;top:2483.733cqw;width:81.867cqw;height:108.8cqw;overflow:hidden}
+.ebp{left:9.6cqw;top:2364.267cqw;width:81.867cqw;height:81.867cqw;overflow:hidden}
+.ebq{left:9.6cqw;top:2198.4cqw;width:81.867cqw;height:108.8cqw;overflow:hidden}
+.ebr{left:9.6cqw;top:2042.4cqw;width:81.867cqw;height:108.8cqw;overflow:hidden}
+.ebs{left:9.6cqw;top:1874.933cqw;width:81.867cqw;height:109.067cqw;overflow:hidden}
+.ebt{left:9.6cqw;top:1722.933cqw;width:81.867cqw;height:109.067cqw;overflow:hidden}
+.ebu{left:9.6cqw;top:1596.267cqw;width:81.867cqw;height:81.867cqw;overflow:hidden}
+.ebv{left:9.333cqw;top:1284cqw;width:82.133cqw;height:109.6cqw;overflow:hidden}
+.ebw{left:9.333cqw;top:1149.867cqw;width:82.133cqw;height:82.133cqw;overflow:hidden}
+.ebx{left:9.333cqw;top:1033.067cqw;width:82.133cqw;height:82.133cqw;overflow:hidden}
+.eby{left:9.333cqw;top:1018.4cqw;width:82.133cqw;height:5.6cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:6.4cqw}
+.ebz{left:9.333cqw;top:1025.867cqw;width:82.133cqw;height:5.333cqw;font:600 4.267cqw/5.333cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:5.333cqw}
+.ec0{left:9.333cqw;top:1135.2cqw;width:82.133cqw;height:5.6cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:6.4cqw}
+.ec1{left:9.333cqw;top:1142.667cqw;width:82.133cqw;height:5.333cqw;font:600 4.267cqw/5.333cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:5.333cqw}
+.ec2{left:9.333cqw;top:1253.333cqw;width:82.133cqw;height:5.6cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:6.4cqw}
+.ec3{left:9.333cqw;top:1260.8cqw;width:82.133cqw;height:21.333cqw;font:600 4.267cqw/5.333cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:5.333cqw}
+.ec4{left:9.6cqw;top:1415.733cqw;width:82.133cqw;height:5.6cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:6.4cqw}
+.ec5{left:9.333cqw;top:1422.4cqw;width:82.133cqw;height:5.6cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:6.4cqw}
+.ec6{left:9.333cqw;top:1429.333cqw;width:82.133cqw;height:16cqw;font:600 4.267cqw/5.333cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:5.333cqw}
+.ec7{left:9.6cqw;top:1577.333cqw;width:82.133cqw;height:5.6cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:6.4cqw}
+.ec8{left:9.6cqw;top:1584.267cqw;width:82.133cqw;height:10.667cqw;font:600 4.267cqw/5.333cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:5.333cqw}
+.ec9{left:9.6cqw;top:1698.667cqw;width:82.133cqw;height:5.6cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:6.4cqw}
+.eca{left:9.6cqw;top:1705.6cqw;width:82.133cqw;height:16cqw;font:600 4.267cqw/5.333cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:5.333cqw}
+.ecb{left:9.6cqw;top:1850.667cqw;width:82.133cqw;height:5.6cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:6.4cqw}
+.ecc{left:9.6cqw;top:1857.6cqw;width:82.133cqw;height:16cqw;font:600 4.267cqw/5.333cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:5.333cqw}
+.ecd{left:9.6cqw;top:2007.467cqw;width:82.133cqw;height:5.6cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:6.4cqw}
+.ece{left:9.6cqw;top:2014.4cqw;width:82.133cqw;height:26.667cqw;font:600 4.267cqw/5.333cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:5.333cqw}
+.ecf{left:9.6cqw;top:2176.8cqw;width:82.133cqw;height:12.8cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:6.4cqw}
+.ecg{left:9.6cqw;top:2191.467cqw;width:82.133cqw;height:5.333cqw;font:600 4.267cqw/5.333cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:5.333cqw}
+.ech{left:9.6cqw;top:2331.733cqw;width:82.133cqw;height:6.4cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:6.4cqw}
+.eci{left:9.6cqw;top:2342.667cqw;width:82.133cqw;height:16cqw;font:600 4.267cqw/5.333cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:5.333cqw}
+.ecj{left:9.6cqw;top:2468.8cqw;width:82.133cqw;height:6.4cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:6.4cqw}
+.eck{left:9.6cqw;top:2476.8cqw;width:82.133cqw;height:5.333cqw;font:600 4.267cqw/5.333cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:5.333cqw}
+.ecl{left:9.6cqw;top:2714.667cqw;width:82.133cqw;height:6.4cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:6.4cqw}
+.ecm{left:9.6cqw;top:2722.667cqw;width:82.133cqw;height:5.333cqw;font:600 4.267cqw/5.333cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:5.333cqw}
+.ecn{left:9.6cqw;top:2864.267cqw;width:82.133cqw;height:6.4cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:6.4cqw}
+.eco{left:9.6cqw;top:2872.8cqw;width:82.133cqw;height:10.667cqw;font:600 4.267cqw/5.333cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:5.333cqw}
+.ecp{left:9.6cqw;top:3011.467cqw;width:82.133cqw;height:6.4cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:6.4cqw}
+.ecq{left:9.6cqw;top:3019cqw;width:82.133cqw;height:10.667cqw;font:600 4.267cqw/5.333cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:5.333cqw}
+.ecr{left:10.133cqw;top:2615.733cqw;width:82.133cqw;height:12.8cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:6.4cqw}
+.ecs{left:10.133cqw;top:2630.4cqw;width:82.133cqw;height:5.333cqw;font:600 4.267cqw/5.333cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:5.333cqw}
+.ect{left:9.6cqw;top:1446.4cqw;width:82.133cqw;height:109.6cqw;overflow:hidden}
+.ecu{left:9.333cqw;top:890.933cqw;width:82.133cqw;height:109.333cqw;overflow:hidden}
+.ecv{left:8.533cqw;top:776cqw;width:82.933cqw;height:82.933cqw;overflow:hidden}
+.ecw{left:8.533cqw;top:628.8cqw;width:82.933cqw;height:110.667cqw;overflow:hidden}
+.ecx{left:8.533cqw;top:514.4cqw;width:82.133cqw;height:82.133cqw;overflow:hidden}
+.ecy{left:8.533cqw;top:393.6cqw;width:82.133cqw;height:82.133cqw;overflow:hidden}
+.ecz{left:4cqw;top:58.133cqw;width:73.067cqw;height:8.8cqw;font:400 12.8cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(239,233,210,1);text-align:left;white-space:nowrap;white-space:pre;line-height:12.8cqw}
+.ed0{left:4cqw;top:168cqw;width:92.267cqw;height:38.4cqw;font:600 4.267cqw/5.333cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:left;white-space:pre-wrap;white-space:pre;line-height:5.333cqw}
+.ed1{left:8.533cqw;top:219.2cqw;width:82.133cqw;height:5.6cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:6.4cqw}
+.ed2{left:8.533cqw;top:240.267cqw;width:82.133cqw;height:109.6cqw;overflow:hidden}
+.ed3{left:8.533cqw;top:227.2cqw;width:82.133cqw;height:10.667cqw;font:600 4.267cqw/5.333cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:5.333cqw}
+.ed4{left:8.533cqw;top:368.8cqw;width:82.133cqw;height:5.6cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:6.4cqw}
+.ed5{left:8.533cqw;top:376.267cqw;width:82.133cqw;height:16cqw;font:600 4.267cqw/5.333cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:5.333cqw}
+.ed6{left:8.533cqw;top:494.4cqw;width:82.133cqw;height:5.6cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:6.4cqw}
+.ed7{left:8.533cqw;top:501.867cqw;width:82.133cqw;height:10.667cqw;font:600 4.267cqw/5.333cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:5.333cqw}
+.ed8{left:8.533cqw;top:614.133cqw;width:82.133cqw;height:5.6cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:6.4cqw}
+.ed9{left:8.533cqw;top:621.6cqw;width:82.133cqw;height:5.333cqw;font:600 4.267cqw/5.333cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:5.333cqw}
+.eda{left:9.333cqw;top:756cqw;width:82.133cqw;height:5.6cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:6.4cqw}
+.edb{left:9.333cqw;top:763.467cqw;width:82.133cqw;height:10.667cqw;font:600 4.267cqw/5.333cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:5.333cqw}
+.edc{left:9.333cqw;top:876.267cqw;width:82.133cqw;height:5.6cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:6.4cqw}
+.edd{left:9.333cqw;top:883.733cqw;width:82.133cqw;height:5.333cqw;font:600 4.267cqw/5.333cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:5.333cqw}
+.ede{left:0cqw;top:3156.8cqw;width:100.267cqw;height:39.2cqw}
+.edf{left:0cqw;top:3122.667cqw;width:33.6cqw;height:14.667cqw;font:400 4.267cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(221,227,181,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:4.267cqw;display:flex;flex-direction:column;justify-content:center}
+.edg{left:42.933cqw;top:3122.933cqw;width:14.4cqw;height:14.4cqw;overflow:hidden}
+.edh{left:4.533cqw;top:3143.733cqw;width:47.467cqw;height:6.933cqw}
+.edi{aspect-ratio:1440/4649;background:rgba(239,233,210,1)}
+.edj{left:7.014cqw;top:69.514cqw;width:50.764cqw;height:39.583cqw;font:600 2.222cqw/2.778cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:left;white-space:pre-wrap;white-space:pre;line-height:2.778cqw}
+.edk{left:69.167cqw;top:104.444cqw;width:19.583cqw;height:3.194cqw;font:400 2.222cqw/1 'Cherry Bomb One',sans-serif;--c:rgba(239,233,210,1);--h:rgba(171,193,120,1);background:rgba(169,132,103,1);border-radius:99px}
+.edl{position:absolute;width:100.00%;height:100.00%;left:0.00%;top:-0.10%}
+.edm{left:61.389cqw;top:67.847cqw;width:35.139cqw;height:35.139cqw;overflow:hidden}
+.edn{left:7.083cqw;top:199.028cqw;width:23.681cqw;height:42.153cqw;overflow:hidden}
+.edo{left:38.056cqw;top:199.028cqw;width:23.681cqw;height:42.153cqw;overflow:hidden}
+.edp{left:69.167cqw;top:199.028cqw;width:23.75cqw;height:42.153cqw;overflow:hidden}
+.edq{left:38.056cqw;top:113.889cqw;width:23.681cqw;height:42.153cqw;overflow:hidden}
+.edr{left:69.167cqw;top:113.889cqw;width:23.681cqw;height:42.153cqw;overflow:hidden}
+.eds{position:absolute;width:100.00%;height:100.03%;left:0.00%;top:-0.02%}
+.edt{left:7.083cqw;top:246.25cqw;width:23.681cqw;height:32.847cqw;overflow:hidden}
+.edu{left:38.056cqw;top:246.25cqw;width:23.681cqw;height:32.847cqw;overflow:hidden}
+.edv{left:69.236cqw;top:246.25cqw;width:23.681cqw;height:32.847cqw;overflow:hidden}
+.edw{left:38.056cqw;top:161.111cqw;width:23.681cqw;height:32.847cqw;overflow:hidden}
+.edx{position:absolute;width:124.63%;height:124.67%;left:-7.13%;top:-18.60%}
+.edy{left:7.083cqw;top:161.111cqw;width:23.681cqw;height:32.847cqw;overflow:hidden}
+.edz{left:7.014cqw;top:113.889cqw;width:23.681cqw;height:42.153cqw;overflow:hidden}
+.ee0{left:69.167cqw;top:161.111cqw;width:23.681cqw;height:32.847cqw;overflow:hidden}
+.ee1{left:0cqw;top:288.819cqw;width:33.056cqw;height:8.472cqw;background:rgba(171,193,120,1)}
+.ee2{left:33.056cqw;top:288.819cqw;width:33.889cqw;height:8.472cqw;background:rgba(221,227,181,1)}
+.ee3{left:66.944cqw;top:288.819cqw;width:33.056cqw;height:8.472cqw;background:rgba(169,132,103,1)}
+.ee4{left:80.208cqw;top:289.167cqw;width:7.639cqw;height:8.333cqw;overflow:hidden}
+.ee5{left:47.083cqw;top:289.444cqw;width:7.153cqw;height:7.153cqw;overflow:hidden}
+.ee6{left:1.389cqw;top:292.014cqw;width:30.278cqw;height:2.708cqw;font:400 2.778cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(221,227,181,1);text-align:center;white-space:nowrap;white-space:pre;line-height:2.778cqw}
+.ee7{left:-0.069cqw;top:306.806cqw;width:100cqw;height:16.042cqw}
+.ee8{left:10.278cqw;top:300.625cqw;width:19.722cqw;height:2.847cqw;font:600 1.481cqw/1 'Baloo 2',sans-serif;--c:#6b584c;--h:#abc178}
+.ee9{aspect-ratio:375/2286;background:rgba(255,255,255,1)}
+.eea{left:0cqw;top:0cqw;width:100cqw;height:616cqw;background:rgba(239,233,210,1)}
+.eeb{left:-0.267cqw;top:570.4cqw;width:100.267cqw;height:39.2cqw}
+.eec{left:46.4cqw;top:244.8cqw;width:49.867cqw;height:49.867cqw;overflow:hidden}
+.eed{left:1.867cqw;top:125.333cqw;width:93.067cqw;height:13.867cqw;font:600 4.267cqw/6.933cqw 'Baloo 2',sans-serif;color:rgba(239,233,210,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:6.933cqw}
+.eee{left:5.067cqw;top:70.933cqw;width:65.067cqw;height:6.4cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(239,233,210,1);text-align:left;white-space:nowrap;white-space:pre;line-height:6.4cqw}
+.eef{left:4cqw;top:168cqw;width:92.267cqw;height:76.8cqw;font:600 4.267cqw/5.333cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:left;white-space:pre-wrap;white-space:pre;line-height:5.333cqw}
+.eeg{left:4cqw;top:244.8cqw;width:38.667cqw;height:40cqw;font:600 4.267cqw/5.333cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:left;white-space:pre-wrap;white-space:pre;line-height:5.333cqw}
+.eeh{left:2.933cqw;top:288cqw;width:40.533cqw;height:6.667cqw;font:400 4.533cqw/1 'Cherry Bomb One',sans-serif;--c:rgba(171,193,120,1);--h:#abc178;--c:#efe9d2;background:rgba(171,193,120,1);border-radius:99px}
+.eei{position:absolute;width:100.00%;height:100.12%;left:-0.00%;top:-0.06%}
+.eej{left:53.867cqw;top:301.867cqw;width:41.6cqw;height:73.867cqw;overflow:hidden}
+.eek{left:4.267cqw;top:379.467cqw;width:41.6cqw;height:73.867cqw;overflow:hidden}
+.eel{position:absolute;width:100.00%;height:100.12%;left:0.00%;top:-0.06%}
+.eem{left:4.267cqw;top:301.867cqw;width:41.6cqw;height:73.867cqw;overflow:hidden}
+.een{position:absolute;width:100.00%;height:101.04%;left:-0.00%;top:-0.16%}
+.eeo{left:53.867cqw;top:379.467cqw;width:41.867cqw;height:73.867cqw;overflow:hidden}
+.eep{left:4.267cqw;top:457.067cqw;width:41.6cqw;height:73.867cqw;overflow:hidden}
+.eeq{left:53.867cqw;top:457.067cqw;width:41.867cqw;height:74.4cqw;overflow:hidden}
+.eer{left:6.4cqw;top:557.333cqw;width:47.467cqw;height:6.933cqw}
+.ees{left:0cqw;top:539.733cqw;width:50.4cqw;height:11.467cqw;background:rgba(171,193,120,1)}
+.eet{left:50.4cqw;top:539.733cqw;width:49.6cqw;height:11.467cqw;background:rgba(221,227,181,1)}
+.eeu{left:3.195cqw;top:1.075cqw;width:6.928cqw;height:6.928cqw}
+.eev{left:1.523cqw;top:4.539cqw;width:3.583cqw;height:5.853cqw}
+.eew{left:1.163cqw;top:4.155cqw;width:0.665cqw;height:0.665cqw}
+.eex{left:18.4cqw;top:539.733cqw;width:11.467cqw;height:11.467cqw;overflow:hidden}
+.eey{left:69.867cqw;top:539.733cqw;width:10.667cqw;height:12.267cqw;overflow:hidden}
+.eez{aspect-ratio:1440/3492;background:rgba(239,233,210,1)}
+.ef0{left:3.542cqw;top:123.819cqw;width:96.458cqw;height:15cqw;background:rgba(9,8,8,1)}
+.ef1{left:3.542cqw;top:138.819cqw;width:96.458cqw;height:14.167cqw;background:rgba(202,68,26,1)}
+.ef2{left:0cqw;top:81.25cqw;width:33.056cqw;height:19.653cqw;background:rgba(9,8,8,1)}
+.ef3{left:33.056cqw;top:81.25cqw;width:33.889cqw;height:19.653cqw;background:rgba(251,250,250,1)}
+.ef4{left:66.944cqw;top:81.25cqw;width:33.056cqw;height:19.653cqw;background:rgba(238,147,14,1)}
+.ef5{position:absolute;width:100.00%;height:344.51%;left:-0.03%;top:-112.02%;opacity:0.50}
+.ef6{left:0cqw;top:6.667cqw;width:100cqw;height:41.042cqw;background:rgba(9,0,0,0.44);overflow:hidden}
+.ef7{position:absolute;width:132.28%;height:207.26%;left:-16.93%;top:-54.03%}
+.ef8{left:37.014cqw;top:55.903cqw;width:28.125cqw;height:25.347cqw;overflow:hidden}
+.ef9{left:23.889cqw;top:66.667cqw;width:15.208cqw;height:13.681cqw;overflow:hidden}
+.efa{left:5.208cqw;top:81.25cqw;width:21.806cqw;height:19.653cqw;overflow:hidden}
+.efb{left:73.75cqw;top:81.319cqw;width:21.806cqw;height:19.653cqw;overflow:hidden}
+.efc{left:39.097cqw;top:81.319cqw;width:21.806cqw;height:19.653cqw;overflow:hidden}
+.efd{left:55cqw;top:104.028cqw;width:13.333cqw;height:13.333cqw}
+.efe{left:9.444cqw;top:104.028cqw;width:13.333cqw;height:13.333cqw}
+.eff{left:31.181cqw;top:104.028cqw;width:13.333cqw;height:13.333cqw}
+.efg{left:76.944cqw;top:103.819cqw;width:13.542cqw;height:13.542cqw}
+.efh{position:absolute;width:100.00%;height:100.13%;left:-0.00%;top:-0.07%}
+.efi{left:0cqw;top:123.819cqw;width:41.389cqw;height:29.167cqw;overflow:hidden}
+.efj{position:absolute;width:100.03%;height:100.12%;left:-0.03%;top:-0.06%}
+.efk{left:18.958cqw;top:159.375cqw;width:62.014cqw;height:43.819cqw;overflow:hidden}
+.efl{left:11.319cqw;top:118.75cqw;width:9.375cqw;height:2.222cqw;font:400 2.222cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:2.222cqw}
+.efm{left:32.778cqw;top:118.75cqw;width:10.069cqw;height:2.222cqw;font:400 2.222cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:2.222cqw}
+.efn{left:56.875cqw;top:118.75cqw;width:9.514cqw;height:2.222cqw;font:400 2.222cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:2.222cqw}
+.efo{left:45.833cqw;top:154.722cqw;width:10.486cqw;height:4.444cqw;font:400 4.444cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:4.444cqw}
+.efp{left:78.403cqw;top:118.75cqw;width:10cqw;height:2.222cqw;font:400 2.222cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:2.222cqw}
+.efq{left:70.903cqw;top:124.444cqw;width:12.847cqw;height:4.097cqw;font:400 2.778cqw/normal 'Agbalumo',sans-serif;color:rgba(251,250,250,1);text-align:center;white-space:nowrap;white-space:pre;line-height:4.111cqw}
+.efr{left:56.736cqw;top:128.819cqw;width:41.597cqw;height:6.528cqw;font:400 2.222cqw/normal 'Agbalumo',sans-serif;color:rgba(251,250,250,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:3.264cqw}
+.efs{left:44.514cqw;top:126.528cqw;width:9.444cqw;height:9.861cqw;font:400 6.667cqw/normal 'Agbalumo',sans-serif;color:rgba(251,250,250,1);text-align:center;white-space:nowrap;white-space:pre;line-height:9.867cqw}
+.eft{left:71.181cqw;top:138.819cqw;width:11.111cqw;height:4.167cqw;font:400 2.778cqw/normal 'Poppins',sans-serif;color:rgba(251,250,250,1);text-align:center;white-space:nowrap;white-space:pre;line-height:4.167cqw}
+.efu{left:56.181cqw;top:143.194cqw;width:41.597cqw;height:6.667cqw;font:400 2.222cqw/normal 'Poppins',sans-serif;color:rgba(251,250,250,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:3.333cqw}
+.efv{left:43.264cqw;top:140.903cqw;width:10.833cqw;height:10cqw;font:400 6.667cqw/normal 'Poppins',sans-serif;color:rgba(251,250,250,1);text-align:center;white-space:nowrap;white-space:pre;line-height:10cqw}
+.efw{left:0cqw;top:208.056cqw;width:49.375cqw;height:8.472cqw;background:rgba(171,193,120,1)}
+.efx{left:49.375cqw;top:208.056cqw;width:50.625cqw;height:8.472cqw;background:rgba(221,227,181,1)}
+.efy{left:4.203cqw;top:4.387cqw;width:13.706cqw;height:4.387cqw}
+.efz{left:62.708cqw;top:205.278cqw;width:20.833cqw;height:12.431cqw;overflow:hidden}
+.eg0{left:1.268cqw;top:1.44cqw;width:4.59cqw;height:5.28cqw}
+.eg1{left:20.833cqw;top:208.056cqw;width:7.778cqw;height:8.472cqw;overflow:hidden}
+.eg2{left:0cqw;top:226.458cqw;width:100cqw;height:16.042cqw}
+.eg3{left:10.208cqw;top:219.792cqw;width:19.722cqw;height:2.847cqw;font:600 1.481cqw/1 'Baloo 2',sans-serif;--c:#6b584c;--h:#abc178}
+.eg4{aspect-ratio:375/2960;background:rgba(255,255,255,1)}
+.eg5{left:0cqw;top:0.533cqw;width:100cqw;height:788.8cqw;background:rgba(239,233,210,1)}
+.eg6{left:0cqw;top:750.133cqw;width:100.267cqw;height:39.2cqw}
+.eg7{left:6.667cqw;top:737.067cqw;width:47.467cqw;height:6.933cqw}
+.eg8{left:0cqw;top:719.2cqw;width:50.4cqw;height:11.467cqw;background:rgba(171,193,120,1)}
+.eg9{left:50.4cqw;top:719.2cqw;width:49.6cqw;height:11.467cqw;background:rgba(221,227,181,1)}
+.ega{left:0cqw;top:637.067cqw;width:100cqw;height:70.4cqw;overflow:hidden}
+.egb{left:6.618cqw;top:6.871cqw;width:21.579cqw;height:6.871cqw}
+.egc{left:57.867cqw;top:714.133cqw;width:32.8cqw;height:19.467cqw;overflow:hidden}
+.egd{left:2.087cqw;top:2.357cqw;width:7.554cqw;height:8.642cqw}
+.ege{left:18.933cqw;top:718.133cqw;width:12.8cqw;height:13.867cqw;overflow:hidden}
+.egf{left:40cqw;top:628.533cqw;width:20.267cqw;height:8.533cqw;font:400 8.533cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:8.533cqw}
+.egg{left:0cqw;top:494.933cqw;width:100cqw;height:22.933cqw;background:rgba(9,8,8,1)}
+.egh{left:0cqw;top:517.867cqw;width:100cqw;height:21.867cqw;background:rgba(202,68,26,1)}
+.egi{left:0cqw;top:549.333cqw;width:100cqw;height:70.4cqw;overflow:hidden}
+.egj{left:49.333cqw;top:494.933cqw;width:29.6cqw;height:9.6cqw;font:400 6.4cqw/normal 'Agbalumo',sans-serif;color:rgba(251,250,250,1);text-align:center;white-space:nowrap;white-space:pre;line-height:9.6cqw}
+.egk{left:32.267cqw;top:505.333cqw;width:66.667cqw;height:11.467cqw;font:400 3.467cqw/normal 'Agbalumo',sans-serif;color:rgba(251,250,250,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:5.067cqw}
+.egl{left:3.2cqw;top:494.933cqw;width:23.2cqw;height:22.933cqw;font:400 12.8cqw/normal 'Agbalumo',sans-serif;color:rgba(251,250,250,1);text-align:center;white-space:nowrap;white-space:pre;line-height:18.944cqw}
+.egm{left:51.467cqw;top:517.867cqw;width:25.6cqw;height:9.6cqw;font:400 6.4cqw/normal 'Poppins',sans-serif;color:rgba(251,250,250,1);text-align:center;white-space:nowrap;white-space:pre;line-height:9.6cqw}
+.egn{left:32.267cqw;top:527.467cqw;width:66.667cqw;height:12cqw;font:400 3.467cqw/normal 'Poppins',sans-serif;color:rgba(251,250,250,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:5.333cqw}
+.ego{left:3.467cqw;top:517.867cqw;width:23.2cqw;height:21.867cqw;font:400 12.8cqw/normal 'Poppins',sans-serif;color:rgba(251,250,250,1);text-align:center;white-space:nowrap;white-space:pre;line-height:19.2cqw}
+.egp{left:11.733cqw;top:443.2cqw;width:34.133cqw;height:33.333cqw}
+.egq{left:11.733cqw;top:390.4cqw;width:34.133cqw;height:34.133cqw}
+.egr{left:57.867cqw;top:390.4cqw;width:33.6cqw;height:34.133cqw}
+.egs{left:57.867cqw;top:442.933cqw;width:33.6cqw;height:33.6cqw}
+.egt{left:11.733cqw;top:426.4cqw;width:34.133cqw;height:6.4cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:6.4cqw;display:flex;flex-direction:column;justify-content:center}
+.egu{left:57.867cqw;top:426.4cqw;width:33.6cqw;height:6.4cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:6.4cqw;display:flex;flex-direction:column;justify-content:center}
+.egv{left:11.733cqw;top:478.4cqw;width:34.133cqw;height:6.4cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:6.4cqw;display:flex;flex-direction:column;justify-content:center}
+.egw{left:57.867cqw;top:478.4cqw;width:33.6cqw;height:6.4cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:6.4cqw;display:flex;flex-direction:column;justify-content:center}
+.egx{left:0cqw;top:206.133cqw;width:100cqw;height:58.933cqw;background:rgba(9,8,8,1)}
+.egy{left:0cqw;top:265.067cqw;width:100cqw;height:58.933cqw;background:rgba(251,250,250,1)}
+.egz{left:0cqw;top:324cqw;width:100cqw;height:58.667cqw;background:rgba(238,147,14,1)}
+.eh0{left:17.867cqw;top:143.2cqw;width:68.8cqw;height:62.933cqw;overflow:hidden}
+.eh1{left:0cqw;top:183.733cqw;width:24.267cqw;height:22.133cqw;overflow:hidden}
+.eh2{left:17.067cqw;top:206.133cqw;width:66.933cqw;height:58.933cqw;overflow:hidden}
+.eh3{left:17.067cqw;top:324cqw;width:65.867cqw;height:58.667cqw;overflow:hidden}
+.eh4{left:17.867cqw;top:265.067cqw;width:65.067cqw;height:58.933cqw;overflow:hidden}
+.eh5{opacity:0.50}
+.eh6{left:4cqw;top:58.133cqw;width:74.933cqw;height:8.8cqw;font:400 12.8cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(239,233,210,1);text-align:left;white-space:nowrap;white-space:pre;line-height:12.8cqw}
+.eh7{aspect-ratio:1440/3991;background:rgba(239,233,210,1)}
+.eh8{left:7.014cqw;top:69.514cqw;width:85.903cqw;height:20.139cqw;font:600 2.222cqw/2.778cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:left;white-space:pre-wrap;white-space:pre;line-height:2.778cqw}
+.eh9{left:3.542cqw;top:151.944cqw;width:96.458cqw;height:29.167cqw;background:rgba(137,152,81,1)}
+.eha{left:0cqw;top:109.375cqw;width:33.056cqw;height:19.653cqw;background:rgba(64,106,78,1)}
+.ehb{left:33.056cqw;top:109.375cqw;width:33.889cqw;height:19.653cqw;background:rgba(15,15,15,1)}
+.ehc{left:66.944cqw;top:109.375cqw;width:33.056cqw;height:19.653cqw;background:rgba(206,224,189,1)}
+.ehd{left:35.139cqw;top:132.153cqw;width:11.875cqw;height:11.806cqw}
+.ehe{left:0.903cqw;top:132.153cqw;width:11.875cqw;height:11.806cqw}
+.ehf{left:18.125cqw;top:132.153cqw;width:11.667cqw;height:11.806cqw}
+.ehg{left:52.361cqw;top:131.944cqw;width:12.014cqw;height:12.014cqw}
+.ehh{left:0cqw;top:151.944cqw;width:41.389cqw;height:29.167cqw;overflow:hidden}
+.ehi{left:1.319cqw;top:145.069cqw;width:10.903cqw;height:2.014cqw;font:400 2.222cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:2.222cqw}
+.ehj{left:18.889cqw;top:145.069cqw;width:10.069cqw;height:2.014cqw;font:400 2.222cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:2.222cqw}
+.ehk{left:35.833cqw;top:145.069cqw;width:10.625cqw;height:2.014cqw;font:400 2.222cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:2.222cqw}
+.ehl{left:53.542cqw;top:145.069cqw;width:9.514cqw;height:2.361cqw;font:400 2.222cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:2.222cqw}
+.ehm{left:69.653cqw;top:131.944cqw;width:12.014cqw;height:12.153cqw}
+.ehn{left:70.556cqw;top:145.069cqw;width:10.208cqw;height:2.361cqw;font:400 2.222cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:2.222cqw}
+.eho{left:86.944cqw;top:131.944cqw;width:12.014cqw;height:12.014cqw}
+.ehp{left:87.778cqw;top:145.069cqw;width:10.417cqw;height:2.361cqw;font:400 2.222cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:2.222cqw}
+.ehq{left:66.181cqw;top:154.514cqw;width:23.056cqw;height:3.75cqw;font:400 2.778cqw/normal 'Open Sans',sans-serif;color:rgba(251,250,250,1);text-align:center;white-space:nowrap;white-space:pre;line-height:3.783cqw;font-family:'Harlow',cursive;overflow-wrap:anywhere}
+.ehr{left:61.389cqw;top:160cqw;width:34.444cqw;height:18.056cqw}
+.ehs{left:44.861cqw;top:160.486cqw;width:12.917cqw;height:12.083cqw;font:400 8.889cqw/normal 'Open Sans',sans-serif;color:rgba(251,250,250,1);text-align:center;white-space:nowrap;white-space:pre;line-height:12.105cqw;font-family:'Harlow',cursive;overflow-wrap:anywhere}
+.eht{position:absolute;width:100.00%;height:100.02%;left:0.00%;top:-0.01%}
+.ehu{left:39.444cqw;top:88.819cqw;width:20.972cqw;height:20.556cqw;overflow:hidden}
+.ehv{left:6.528cqw;top:110.417cqw;width:18.958cqw;height:18.611cqw}
+.ehw{position:absolute;width:100.00%;height:130.98%;left:0.00%;top:-22.90%}
+.ehx{left:5.486cqw;top:109.375cqw;width:18.542cqw;height:19.653cqw;overflow:hidden}
+.ehy{left:74.167cqw;top:109.375cqw;width:18.542cqw;height:19.653cqw;overflow:hidden}
+.ehz{position:absolute;width:99.22%;height:100.00%;left:0.74%;top:0.00%}
+.ei0{left:33.611cqw;top:114.167cqw;width:32.569cqw;height:11.111cqw;overflow:hidden}
+.ei1{position:absolute;width:100.00%;height:100.00%;left:-0.00%;top:0.00%}
+.ei2{left:7.083cqw;top:187.292cqw;width:42.083cqw;height:21.042cqw;overflow:hidden}
+.ei3{left:50.694cqw;top:187.083cqw;width:42.222cqw;height:21.111cqw;overflow:hidden}
+.ei4{left:7.083cqw;top:213.403cqw;width:42.083cqw;height:21.042cqw;overflow:hidden}
+.ei5{position:absolute;width:106.10%;height:106.10%;left:-2.99%;top:-0.14%}
+.ei6{left:50.764cqw;top:213.403cqw;width:42.083cqw;height:21.042cqw;overflow:hidden}
+.ei7{left:0cqw;top:239.514cqw;width:33.056cqw;height:12.847cqw;background:rgba(171,193,120,1)}
+.ei8{left:33.056cqw;top:239.514cqw;width:33.889cqw;height:12.847cqw;background:rgba(221,227,181,1)}
+.ei9{left:66.944cqw;top:239.514cqw;width:33.056cqw;height:12.847cqw;background:rgba(169,132,103,1)}
+.eia{left:1.389cqw;top:239.514cqw;width:30.278cqw;height:12.847cqw;font:400 2.778cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(221,227,181,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:2.778cqw;display:flex;flex-direction:column;justify-content:center}
+.eib{left:35.069cqw;top:239.514cqw;width:30.625cqw;height:12.847cqw;font:400 2.778cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(169,132,103,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:2.778cqw;display:flex;flex-direction:column;justify-content:center}
+.eic{left:68.403cqw;top:239.514cqw;width:30.278cqw;height:12.847cqw;font:400 2.778cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(171,193,120,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:2.778cqw;display:flex;flex-direction:column;justify-content:center}
+.eid{left:0cqw;top:261.111cqw;width:100cqw;height:16.042cqw}
+.eie{left:11.944cqw;top:255.278cqw;width:19.722cqw;height:2.847cqw;font:600 1.481cqw/1 'Baloo 2',sans-serif;--c:#6b584c;--h:#abc178}
+.eif{aspect-ratio:375/4108;background:rgba(255,255,255,1)}
+.eig{left:0cqw;top:0.533cqw;width:100cqw;height:1094.933cqw;background:rgba(239,233,210,1)}
+.eih{left:-0.267cqw;top:49.333cqw;width:100cqw;height:1046.133cqw;background:rgba(239,233,210,1)}
+.eii{left:0cqw;top:1021.867cqw;width:100cqw;height:14.667cqw;background:rgba(169,132,103,1)}
+.eij{left:9.067cqw;top:1021.867cqw;width:82.133cqw;height:14.667cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(171,193,120,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:6.4cqw;display:flex;flex-direction:column;justify-content:center}
+.eik{left:0cqw;top:1007.2cqw;width:100cqw;height:14.667cqw;background:rgba(221,227,181,1)}
+.eil{left:0cqw;top:992.533cqw;width:100cqw;height:14.667cqw;background:rgba(171,193,120,1)}
+.eim{left:5.867cqw;top:995.733cqw;width:88.533cqw;height:8.533cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(221,227,181,1);text-align:center;white-space:nowrap;white-space:pre;line-height:6.4cqw}
+.ein{left:1.6cqw;top:1008.267cqw;width:96.8cqw;height:13.333cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(169,132,103,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:6.4cqw}
+.eio{left:17.867cqw;top:242.4cqw;width:64.267cqw;height:62.933cqw;overflow:hidden}
+.eip{left:4cqw;top:168cqw;width:92.267cqw;height:74.4cqw;font:600 4.267cqw/5.333cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:left;white-space:pre-wrap;white-space:pre;line-height:5.333cqw}
+.eiq{left:0cqw;top:1056.267cqw;width:100.267cqw;height:39.2cqw}
+.eir{left:6.667cqw;top:1043.2cqw;width:47.467cqw;height:6.933cqw}
+.eis{left:0cqw;top:648.533cqw;width:100cqw;height:22.933cqw;background:rgba(137,152,81,1)}
+.eit{left:0cqw;top:684.267cqw;width:100cqw;height:70.4cqw;overflow:hidden}
+.eiu{left:37.333cqw;top:648.533cqw;width:53.333cqw;height:8.8cqw;font:400 6.4cqw/normal 'Open Sans',sans-serif;color:rgba(251,250,250,1);text-align:center;white-space:nowrap;white-space:pre;line-height:8.8cqw;display:flex;flex-direction:column;justify-content:center;font-family:'Harlow',cursive;overflow-wrap:anywhere}
+.eiv{left:32.267cqw;top:658.933cqw;width:66.667cqw;height:11.467cqw}
+.eiw{left:3.2cqw;top:648.533cqw;width:23.2cqw;height:22.933cqw;font:400 12.8cqw/normal 'Open Sans',sans-serif;color:rgba(251,250,250,1);text-align:center;white-space:nowrap;white-space:pre;line-height:17.431cqw;display:flex;flex-direction:column;justify-content:center;font-family:'Harlow',cursive;overflow-wrap:anywhere}
+.eix{left:11.733cqw;top:545.333cqw;width:34.133cqw;height:33.333cqw}
+.eiy{left:11.467cqw;top:594.133cqw;width:34.133cqw;height:33.333cqw}
+.eiz{left:11.733cqw;top:492.533cqw;width:34.133cqw;height:34.133cqw}
+.ej0{left:57.867cqw;top:492.533cqw;width:33.6cqw;height:34.133cqw}
+.ej1{left:57.867cqw;top:545.067cqw;width:33.6cqw;height:33.6cqw}
+.ej2{left:57.6cqw;top:593.867cqw;width:33.6cqw;height:33.6cqw}
+.ej3{left:11.733cqw;top:528.533cqw;width:34.133cqw;height:6.4cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:6.4cqw;display:flex;flex-direction:column;justify-content:center}
+.ej4{left:57.867cqw;top:528.533cqw;width:33.6cqw;height:6.4cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:6.4cqw;display:flex;flex-direction:column;justify-content:center}
+.ej5{left:11.733cqw;top:580.533cqw;width:34.133cqw;height:6.4cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:6.4cqw;display:flex;flex-direction:column;justify-content:center}
+.ej6{left:11.467cqw;top:629.333cqw;width:34.133cqw;height:6.4cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:6.4cqw;display:flex;flex-direction:column;justify-content:center}
+.ej7{left:57.867cqw;top:580.533cqw;width:33.6cqw;height:6.4cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:6.4cqw;display:flex;flex-direction:column;justify-content:center}
+.ej8{left:57.6cqw;top:629.333cqw;width:33.6cqw;height:6.4cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:6.4cqw;display:flex;flex-direction:column;justify-content:center}
+.ej9{left:0cqw;top:308.267cqw;width:100cqw;height:58.933cqw;background:rgba(64,106,78,1)}
+.eja{left:0cqw;top:367.2cqw;width:100cqw;height:58.933cqw;background:rgba(15,15,15,1)}
+.ejb{left:0cqw;top:426.133cqw;width:100cqw;height:58.667cqw;background:rgba(206,224,189,1)}
+.ejc{left:22.133cqw;top:308.533cqw;width:55.2cqw;height:58.667cqw;overflow:hidden}
+.ejd{left:22.133cqw;top:426.133cqw;width:55.2cqw;height:58.667cqw;overflow:hidden}
+.eje{left:2.4cqw;top:380.267cqw;width:95.733cqw;height:32.8cqw;overflow:hidden}
+.ejf{left:0cqw;top:764.533cqw;width:100cqw;height:50.133cqw;overflow:hidden}
+.ejg{left:0cqw;top:820.267cqw;width:100cqw;height:50.133cqw;overflow:hidden}
+.ejh{left:0cqw;top:876cqw;width:100cqw;height:50.133cqw;overflow:hidden}
+.eji{left:0cqw;top:931.733cqw;width:100cqw;height:50.133cqw;overflow:hidden}
+.ejj{aspect-ratio:1440/2471;background:rgba(239,233,210,1)}
+.ejk{left:7.014cqw;top:69.514cqw;width:45.347cqw;height:37.431cqw;font:600 2.222cqw/2.778cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:left;white-space:pre-wrap;white-space:pre;line-height:2.778cqw}
+.ejl{left:9.375cqw;top:113.681cqw;width:12.569cqw;height:5.833cqw;font:600 2.222cqw/2.778cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:2.778cqw}
+.ejm{left:3.056cqw;top:50.625cqw;width:91.806cqw;height:2.083cqw;font:600 2.222cqw/1.806cqw 'Baloo 2',sans-serif;color:rgba(239,233,210,1);text-align:left;white-space:nowrap;white-space:pre;line-height:1.806cqw}
+.ejn{position:absolute;width:99.96%;height:100.00%;left:0.02%;top:0.00%}
+.ejo{left:61.042cqw;top:64.167cqw;width:31.458cqw;height:42.083cqw;overflow:hidden}
+.ejp{position:absolute;width:100.13%;height:100.00%;left:-0.10%;top:0.03%}
+.ejq{left:76.528cqw;top:111.736cqw;width:15.972cqw;height:21.389cqw;overflow:hidden}
+.ejr{left:59.514cqw;top:111.736cqw;width:15.972cqw;height:21.389cqw;overflow:hidden}
+.ejs{left:42.5cqw;top:111.736cqw;width:15.972cqw;height:21.389cqw;overflow:hidden}
+.ejt{position:absolute;width:116.24%;height:116.08%;left:-10.77%;top:-6.57%}
+.eju{left:24.375cqw;top:111.736cqw;width:15.972cqw;height:21.389cqw;overflow:hidden}
+.ejv{left:-0.069cqw;top:138.611cqw;width:49.375cqw;height:8.472cqw;background:rgba(171,193,120,1)}
+.ejw{left:49.306cqw;top:138.611cqw;width:50.625cqw;height:8.472cqw;background:rgba(221,227,181,1)}
+.ejx{left:70.833cqw;top:138.819cqw;width:7.639cqw;height:8.333cqw;overflow:hidden}
+.ejy{left:7.431cqw;top:120.903cqw;width:16.528cqw;height:12.222cqw;overflow:hidden}
+.ejz{left:2.958cqw;top:2.758cqw;width:0.573cqw;height:0.967cqw}
+.ek0{left:0.845cqw;top:0.841cqw;width:5.532cqw;height:5.541cqw}
+.ek1{left:21.042cqw;top:139.236cqw;width:7.222cqw;height:7.222cqw;overflow:hidden}
+.ek2{left:0cqw;top:155.556cqw;width:100cqw;height:16.042cqw}
+.ek3{left:10.417cqw;top:149.583cqw;width:19.722cqw;height:2.847cqw;font:600 1.481cqw/1 'Baloo 2',sans-serif;--c:#6b584c;--h:#abc178}
+.ek4{aspect-ratio:375/2208;background:rgba(255,255,255,1)}
+.ek5{left:0cqw;top:0.533cqw;width:100cqw;height:588.267cqw;background:rgba(239,233,210,1)}
+.ek6{left:23.467cqw;top:286.133cqw;width:20.8cqw;height:10.667cqw;font:600 4.267cqw/10.667cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:10.667cqw}
+.ek7{left:70.667cqw;top:286.133cqw;width:14.667cqw;height:10.667cqw;font:600 4.267cqw/10.667cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:10.667cqw}
+.ek8{left:51.733cqw;top:340cqw;width:40.533cqw;height:54.667cqw;overflow:hidden}
+.ek9{left:8cqw;top:340cqw;width:40.533cqw;height:54.667cqw;overflow:hidden}
+.eka{left:8cqw;top:398.133cqw;width:84.267cqw;height:112cqw;overflow:hidden}
+.ekb{left:63.467cqw;top:294.933cqw;width:28.8cqw;height:38.4cqw;overflow:hidden}
+.ekc{left:8cqw;top:294.933cqw;width:51.733cqw;height:38.4cqw;overflow:hidden}
+.ekd{left:-0.267cqw;top:549.6cqw;width:100.267cqw;height:39.2cqw}
+.eke{left:6.4cqw;top:536.533cqw;width:47.467cqw;height:6.933cqw}
+.ekf{left:0cqw;top:518.933cqw;width:50.4cqw;height:11.467cqw;background:rgba(171,193,120,1)}
+.ekg{left:50.4cqw;top:518.933cqw;width:49.6cqw;height:11.467cqw;background:rgba(221,227,181,1)}
+.ekh{left:4cqw;top:208.8cqw;width:38.933cqw;height:65.067cqw;font:600 4.267cqw/5.333cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:left;white-space:pre-wrap;white-space:pre;line-height:5.333cqw}
+.eki{position:absolute;width:100.00%;height:153.01%;left:-0.01%;top:-53.06%}
+.ekj{left:4cqw;top:58.133cqw;width:85.067cqw;height:8.8cqw;font:400 12.8cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(239,233,210,1);text-align:left;white-space:nowrap;white-space:pre;line-height:12.8cqw}
+.ekk{left:5.067cqw;top:70.933cqw;width:45.333cqw;height:6.4cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(239,233,210,1);text-align:left;white-space:nowrap;white-space:pre;line-height:6.4cqw}
+.ekl{left:4cqw;top:168cqw;width:92.267cqw;height:33.067cqw;font:600 4.267cqw/5.333cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:left;white-space:pre-wrap;white-space:pre;line-height:5.333cqw}
+.ekm{left:45.333cqw;top:208.8cqw;width:49.6cqw;height:70.4cqw;overflow:hidden}
+.ekn{left:69.867cqw;top:518.667cqw;width:10.667cqw;height:12.267cqw;overflow:hidden}
+.eko{left:5.024cqw;top:4.684cqw;width:0.973cqw;height:1.642cqw}
+.ekp{left:1.435cqw;top:1.428cqw;width:9.396cqw;height:9.412cqw}
+.ekq{left:17.867cqw;top:518.667cqw;width:12.267cqw;height:12.267cqw;overflow:hidden}
+.ekr{aspect-ratio:1440/4397;background:rgba(239,233,210,1)}
+.eks{position:absolute;width:100.00%;height:324.87%;left:0.02%;top:-185.64%}
+.ekt{left:7.083cqw;top:16.042cqw;width:74.167cqw;height:8.889cqw;font:400 8.889cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(239,233,210,1);text-align:left;white-space:nowrap;white-space:pre;line-height:8.889cqw}
+.eku{left:7.014cqw;top:69.514cqw;width:43.681cqw;height:20.139cqw;font:600 2.222cqw/2.778cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:left;white-space:pre-wrap;white-space:pre;line-height:2.778cqw}
+.ekv{position:absolute;width:99.89%;height:100.00%;left:0.05%;top:0.00%}
+.ekw{left:42.361cqw;top:97.5cqw;width:19.514cqw;height:25.972cqw;overflow:hidden}
+.ekx{left:65.069cqw;top:97.5cqw;width:19.514cqw;height:25.972cqw;overflow:hidden}
+.eky{left:42.361cqw;top:135.486cqw;width:19.514cqw;height:25.972cqw;overflow:hidden}
+.ekz{left:65.069cqw;top:135.486cqw;width:19.514cqw;height:25.972cqw;overflow:hidden}
+.el0{left:42.639cqw;top:173.472cqw;width:19.514cqw;height:25.972cqw;overflow:hidden}
+.el1{left:65.069cqw;top:173.472cqw;width:19.514cqw;height:25.972cqw;overflow:hidden}
+.el2{left:15.625cqw;top:90.486cqw;width:24.722cqw;height:32.986cqw;overflow:hidden}
+.el3{left:15.625cqw;top:128.472cqw;width:24.722cqw;height:32.986cqw;overflow:hidden}
+.el4{left:15.625cqw;top:166.458cqw;width:24.722cqw;height:32.986cqw;overflow:hidden}
+.el5{left:42.639cqw;top:211.458cqw;width:19.514cqw;height:25.972cqw;overflow:hidden}
+.el6{left:42.639cqw;top:249.444cqw;width:19.514cqw;height:25.972cqw;overflow:hidden}
+.el7{left:65.069cqw;top:249.444cqw;width:19.514cqw;height:25.972cqw;overflow:hidden}
+.el8{left:65.069cqw;top:211.458cqw;width:19.514cqw;height:25.972cqw;overflow:hidden}
+.el9{left:15.625cqw;top:204.444cqw;width:24.722cqw;height:32.986cqw;overflow:hidden}
+.ela{left:15.625cqw;top:242.431cqw;width:24.722cqw;height:32.986cqw;overflow:hidden}
+.elb{position:absolute;width:100.18%;height:100.22%;left:-0.18%;top:-0.09%}
+.elc{left:52.569cqw;top:66.806cqw;width:13.75cqw;height:19.028cqw;overflow:hidden}
+.eld{left:67.292cqw;top:66.806cqw;width:13.75cqw;height:19.028cqw;overflow:hidden}
+.ele{left:82.014cqw;top:66.806cqw;width:13.75cqw;height:19.028cqw;overflow:hidden}
+.elf{left:0cqw;top:289.306cqw;width:100cqw;height:16.042cqw}
+.elg{left:10.556cqw;top:280.903cqw;width:19.722cqw;height:2.847cqw;font:600 1.481cqw/1 'Baloo 2',sans-serif;--c:#6b584c;--h:#abc178}
+.elh{aspect-ratio:375/4704;background:rgba(255,255,255,1)}
+.eli{left:0cqw;top:0.533cqw;width:100cqw;height:1362.933cqw;background:rgba(239,233,210,1)}
+.elj{left:7.2cqw;top:393.067cqw;width:40.267cqw;height:53.333cqw;overflow:hidden}
+.elk{left:52.533cqw;top:393.067cqw;width:40.267cqw;height:53.333cqw;overflow:hidden}
+.ell{left:7.2cqw;top:273.333cqw;width:85.6cqw;height:114.4cqw;overflow:hidden}
+.elm{left:7.2cqw;top:579.733cqw;width:40.267cqw;height:53.333cqw;overflow:hidden}
+.eln{left:52.533cqw;top:579.733cqw;width:40.267cqw;height:53.333cqw;overflow:hidden}
+.elo{left:7.2cqw;top:460cqw;width:85.6cqw;height:114.4cqw;overflow:hidden}
+.elp{left:7.2cqw;top:766.4cqw;width:40.267cqw;height:53.333cqw;overflow:hidden}
+.elq{left:52.533cqw;top:766.4cqw;width:40.267cqw;height:53.333cqw;overflow:hidden}
+.elr{left:7.2cqw;top:646.667cqw;width:85.6cqw;height:114.4cqw;overflow:hidden}
+.els{left:7.2cqw;top:953.067cqw;width:40.267cqw;height:53.333cqw;overflow:hidden}
+.elt{left:52.533cqw;top:953.067cqw;width:40.267cqw;height:53.333cqw;overflow:hidden}
+.elu{left:7.2cqw;top:833.333cqw;width:85.6cqw;height:114.4cqw;overflow:hidden}
+.elv{left:7.2cqw;top:1139.733cqw;width:40.267cqw;height:53.333cqw;overflow:hidden}
+.elw{left:52.533cqw;top:1139.733cqw;width:40.267cqw;height:53.333cqw;overflow:hidden}
+.elx{left:7.2cqw;top:1020cqw;width:85.6cqw;height:114.4cqw;overflow:hidden}
+.ely{left:3.2cqw;top:214.933cqw;width:29.867cqw;height:41.333cqw;overflow:hidden}
+.elz{left:35.2cqw;top:214.933cqw;width:29.867cqw;height:41.333cqw;overflow:hidden}
+.em0{left:67.2cqw;top:214.933cqw;width:29.867cqw;height:41.333cqw;overflow:hidden}
+.em1{left:-0.267cqw;top:1215.2cqw;width:100.267cqw;height:39.2cqw}
+.em2{left:6.4cqw;top:1202.133cqw;width:47.467cqw;height:6.933cqw}
+.em3{position:absolute;width:100.00%;height:152.44%;left:0.14%;top:-43.69%}
+.em4{left:4cqw;top:58.133cqw;width:88cqw;height:10.667cqw;font:400 10.667cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(239,233,210,1);text-align:left;white-space:nowrap;white-space:pre;line-height:10.667cqw}
+.em5{left:5.067cqw;top:70.933cqw;width:44.8cqw;height:6.4cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(239,233,210,1);text-align:left;white-space:nowrap;white-space:pre;line-height:6.4cqw}
+.em6{left:3.2cqw;top:207.733cqw;width:93.867cqw;height:5.333cqw;font:400 5.333cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:5.333cqw}
+.em7{left:7.2cqw;top:266.4cqw;width:85.6cqw;height:5.333cqw;font:400 5.333cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:5.333cqw}
+.em8{position:absolute;width:118.02%;height:100.00%;left:-17.99%;top:0.04%}
+.em9{left:7.083cqw;top:106.944cqw;width:45.556cqw;height:30.278cqw;overflow:hidden}
+.ema{left:6.806cqw;top:109.514cqw;width:42.708cqw;height:25.347cqw}
+.emb{left:54.167cqw;top:69.514cqw;width:42.708cqw;height:25.347cqw}
+.emc{position:absolute;width:100.00%;height:100.57%;left:0.06%;top:-0.29%}
+.emd{left:57.986cqw;top:112.5cqw;width:35.139cqw;height:19.653cqw;overflow:hidden}
+.eme{left:12.292cqw;top:139.514cqw;width:35.208cqw;height:22.778cqw;overflow:hidden}
+.emf{left:42.431cqw;top:129.583cqw;width:35.208cqw;height:22.778cqw;overflow:hidden}
+.emg{left:0cqw;top:168.542cqw;width:49.375cqw;height:12.847cqw;background:rgba(171,193,120,1)}
+.emh{left:49.375cqw;top:168.542cqw;width:50.625cqw;height:12.847cqw;background:rgba(221,227,181,1)}
+.emi{left:7.014cqw;top:69.514cqw;width:45.347cqw;height:34.583cqw;font:600 2.222cqw/2.778cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:left;white-space:pre-wrap;white-space:pre;line-height:2.778cqw}
+.emj{left:1.111cqw;top:172.986cqw;width:45.208cqw;height:4.028cqw;font:400 3.333cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(221,227,181,1);text-align:center;white-space:nowrap;white-space:pre;line-height:3.333cqw}
+.emk{left:50.694cqw;top:171.875cqw;width:46.25cqw;height:5.486cqw;font:400 3.333cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(171,193,120,1);text-align:center;white-space:nowrap;white-space:pre;line-height:3.333cqw}
+.eml{left:52.153cqw;top:69.514cqw;width:46.736cqw;height:26.458cqw;overflow:hidden}
+.emm{left:0cqw;top:191.389cqw;width:100cqw;height:16.042cqw}
+.emn{left:10.486cqw;top:184.931cqw;width:19.722cqw;height:2.847cqw;font:600 1.481cqw/1 'Baloo 2',sans-serif;--c:#6b584c;--h:#abc178}
+.emo{aspect-ratio:375/2226;background:rgba(255,255,255,1)}
+.emp{left:0cqw;top:-50.667cqw;width:100cqw;height:644.267cqw;background:rgba(239,233,210,1)}
+.emq{left:0cqw;top:523.2cqw;width:100cqw;height:14.667cqw;background:rgba(221,227,181,1)}
+.emr{left:0cqw;top:508.533cqw;width:100cqw;height:14.667cqw;background:rgba(171,193,120,1)}
+.ems{left:5.867cqw;top:511.733cqw;width:88.533cqw;height:8.533cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(221,227,181,1);text-align:center;white-space:nowrap;white-space:pre;line-height:6.4cqw}
+.emt{left:4cqw;top:58.133cqw;width:80.267cqw;height:8.8cqw;font:400 12.8cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(239,233,210,1);text-align:left;white-space:nowrap;white-space:pre;line-height:12.8cqw}
+.emu{left:4cqw;top:168cqw;width:92.267cqw;height:49.067cqw;font:600 4.267cqw/5.333cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:left;white-space:pre-wrap;white-space:pre;line-height:5.333cqw}
+.emv{left:43.2cqw;top:256cqw;width:53.067cqw;height:8cqw;font:400 4.533cqw/1 'Cherry Bomb One',sans-serif;--c:rgba(171,193,120,1);--h:#abc178;--c:#efe9d2;background:rgba(171,193,120,1);border-radius:99px}
+.emw{left:1.6cqw;top:523.2cqw;width:96.8cqw;height:14.4cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(171,193,120,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:6.4cqw;display:flex;flex-direction:column;justify-content:center}
+.emx{left:0cqw;top:554.4cqw;width:100.267cqw;height:39.2cqw}
+.emy{left:42.133cqw;top:221.333cqw;width:53.867cqw;height:30.4cqw;overflow:hidden}
+.emz{left:3.733cqw;top:221.333cqw;width:38.4cqw;height:43.733cqw;font:600 4.267cqw/5.333cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:left;white-space:pre-wrap;white-space:pre;line-height:5.333cqw}
+.en0{left:4cqw;top:269.333cqw;width:93.067cqw;height:52cqw;overflow:hidden}
+.en1{left:4cqw;top:445.067cqw;width:93.067cqw;height:53.067cqw;overflow:hidden}
+.en2{left:4cqw;top:326.667cqw;width:93.067cqw;height:52.533cqw;overflow:hidden}
+.en3{left:4cqw;top:385.867cqw;width:93.067cqw;height:52.533cqw;overflow:hidden}
+.en4{left:5.867cqw;top:542.4cqw;width:47.467cqw;height:6.933cqw}
+.en5{position:absolute;width:100.00%;height:126.37%;left:0.10%;top:-17.96%}
+.en6{left:6.806cqw;top:109.514cqw;width:42.708cqw;height:25.347cqw;overflow:hidden}
+.en7{left:0cqw;top:166.944cqw;width:33.056cqw;height:12.847cqw;background:rgba(171,193,120,1)}
+.en8{left:33.056cqw;top:166.944cqw;width:33.889cqw;height:12.847cqw;background:rgba(221,227,181,1)}
+.en9{left:66.944cqw;top:166.944cqw;width:33.056cqw;height:12.847cqw;background:rgba(169,132,103,1)}
+.ena{left:62.014cqw;top:64.167cqw;width:29.514cqw;height:42.083cqw;overflow:hidden}
+.enb{left:1.389cqw;top:170.972cqw;width:30.278cqw;height:5.556cqw;font:400 2.778cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(221,227,181,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:2.778cqw}
+.enc{left:34.167cqw;top:169.514cqw;width:30.972cqw;height:9.097cqw;font:400 2.778cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(169,132,103,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:2.778cqw}
+.end{left:67.569cqw;top:170.972cqw;width:31.111cqw;height:6.181cqw;font:400 2.778cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(171,193,120,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:2.778cqw}
+.ene{left:37.708cqw;top:103.056cqw;width:19.583cqw;height:3.194cqw;font:400 2.222cqw/1 'Cherry Bomb One',sans-serif;--c:rgba(239,233,210,1);--h:rgba(171,193,120,1);background:rgba(169,132,103,1);border-radius:99px}
+.enf{left:10.208cqw;top:184.167cqw;width:19.722cqw;height:2.847cqw;font:600 1.481cqw/1 'Baloo 2',sans-serif;--c:#6b584c;--h:#abc178}
+.eng{aspect-ratio:375/2373;background:rgba(255,255,255,1)}
+.enh{left:0cqw;top:0.533cqw;width:100cqw;height:632.267cqw;background:rgba(239,233,210,1)}
+.eni{left:-0.267cqw;top:593.6cqw;width:100.267cqw;height:39.2cqw}
+.enj{left:0cqw;top:563.2cqw;width:100cqw;height:14.667cqw;background:rgba(169,132,103,1)}
+.enk{left:9.067cqw;top:563.2cqw;width:82.133cqw;height:10.667cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(171,193,120,1);text-align:center;white-space:nowrap;white-space:pre;line-height:6.4cqw}
+.enl{left:0cqw;top:548.533cqw;width:100cqw;height:14.667cqw;background:rgba(221,227,181,1)}
+.enm{left:0cqw;top:533.867cqw;width:100cqw;height:14.667cqw;background:rgba(171,193,120,1)}
+.enn{left:5.867cqw;top:537.067cqw;width:88.533cqw;height:8.533cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(221,227,181,1);text-align:center;white-space:nowrap;white-space:pre;line-height:6.4cqw}
+.eno{left:4cqw;top:206.133cqw;width:38.933cqw;height:65.067cqw;font:600 4.267cqw/5.333cqw 'Baloo 2',sans-serif;color:rgba(107,88,76,1);text-align:left;white-space:pre-wrap;white-space:pre;line-height:5.333cqw}
+.enp{left:45.333cqw;top:206.133cqw;width:49.6cqw;height:70.4cqw;overflow:hidden}
+.enq{left:3.467cqw;top:283.467cqw;width:91.467cqw;height:54.667cqw;overflow:hidden}
+.enr{left:3.467cqw;top:342.933cqw;width:93.067cqw;height:52cqw;overflow:hidden}
+.ens{left:3.467cqw;top:399.733cqw;width:93.067cqw;height:60.8cqw;overflow:hidden}
+.ent{left:3.467cqw;top:465.333cqw;width:93.067cqw;height:61.067cqw;overflow:hidden}
+.enu{left:2.4cqw;top:269.867cqw;width:40.533cqw;height:6.667cqw;font:400 4.533cqw/1 'Cherry Bomb One',sans-serif;--c:rgba(171,193,120,1);--h:#abc178;--c:#efe9d2;background:rgba(171,193,120,1);border-radius:99px}
+.env{left:1.6cqw;top:549.6cqw;width:96.8cqw;height:13.333cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(169,132,103,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:6.4cqw}
+.enw{left:3.467cqw;top:583.733cqw;width:47.467cqw;height:6.933cqw}
+.enx{aspect-ratio:1440/1372;background:rgba(239,233,210,1)}
+.eny{left:0cqw;top:0cqw;width:100cqw;height:34.236cqw;background:rgba(171,193,120,1)}
+.enz{left:7.083cqw;top:37.917cqw;width:18.611cqw;height:2.778cqw;font:400 2.778cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(171,193,120,1);text-align:left;white-space:nowrap;white-space:pre;line-height:2.778cqw}
+.eo0{left:7.083cqw;top:48.611cqw;width:16.875cqw;height:2.778cqw;font:400 2.778cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(171,193,120,1);text-align:left;white-space:nowrap;white-space:pre;line-height:2.778cqw}
+.eo1{left:7.083cqw;top:56.319cqw;width:22.014cqw;height:2.778cqw;font:400 2.778cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(171,193,120,1);text-align:left;white-space:nowrap;white-space:pre;line-height:2.778cqw}
+.eo2{left:7.083cqw;top:66.667cqw;width:27.986cqw;height:2.778cqw;font:400 2.778cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(171,193,120,1);text-align:left;white-space:nowrap;white-space:pre;line-height:2.778cqw}
+.eo3{left:7.083cqw;top:41.597cqw;width:35.069cqw;height:5.278cqw;font:400 1.667cqw/normal 'Baloo 2',sans-serif;color:rgba(171,193,120,1);text-align:left;white-space:pre-wrap;white-space:pre;line-height:2.639cqw}
+.eo4{left:7.083cqw;top:52.292cqw;width:84.444cqw;height:2.639cqw;font:600 1.667cqw/normal 'Baloo 2',sans-serif;color:rgba(171,193,120,1);text-align:left;white-space:nowrap;white-space:pre;line-height:2.67cqw}
+.eo5{left:7.083cqw;top:60cqw;width:84.444cqw;height:5.278cqw;font:600 1.667cqw/normal 'Baloo 2',sans-serif;color:rgba(171,193,120,1);text-align:left;white-space:pre-wrap;white-space:pre;line-height:2.639cqw}
+.eo6{left:7.083cqw;top:70.278cqw;width:84.444cqw;height:5.278cqw;font:600 1.667cqw/normal 'Baloo 2',sans-serif;color:rgba(171,193,120,1);text-align:left;white-space:pre-wrap;white-space:pre;line-height:2.639cqw}
+.eo7{left:57.778cqw;top:2.708cqw;width:14.861cqw;height:2.708cqw;font:400 2.222cqw/1 'Cherry Bomb One',sans-serif;--c:rgba(239,233,210,1);--h:rgba(107,88,76,1)}
+.eo8{left:89.653cqw;top:2.708cqw;width:11.042cqw;height:2.708cqw;font:400 2.222cqw/1 'Cherry Bomb One',sans-serif;--c:rgba(239,233,210,1);--h:rgba(107,88,76,1)}
+.eo9{inset:0;filter:drop-shadow(0 0 0.694cqw rgba(107,88,76,1));}
+.eoa{left:1.458cqw;top:1.25cqw;width:20.694cqw;height:4.167cqw}
+.eob{left:0cqw;top:0cqw;width:100cqw;height:16.042cqw;background:rgba(171,193,120,1)}
+.eoc{left:82.639cqw;top:7.5cqw;width:3.889cqw;height:3.889cqw}
+.eod{left:0cqw;top:0cqw;width:2.737cqw;height:2.737cqw;filter:drop-shadow(0cqw 0cqw 1.389cqw rgba(107,88,76,1))}
+.eoe{left:88.805cqw;top:6.861cqw;width:2.737cqw;height:2.737cqw}
+.eof{left:0cqw;top:0cqw;width:2.979cqw;height:2.984cqw;filter:drop-shadow(0cqw 0cqw 1.389cqw rgba(107,88,76,1))}
+.eog{left:0.963cqw;top:0.965cqw;width:1.053cqw;height:1.053cqw;filter:drop-shadow(0cqw 0cqw 1.389cqw rgba(107,88,76,1))}
+.eoh{left:82.292cqw;top:6.597cqw;width:2.979cqw;height:2.984cqw}
+.eoi{left:0cqw;top:0cqw;width:14.861cqw;height:2.708cqw;font:400 2.222cqw/1 'Cherry Bomb One',sans-serif;--c:rgba(239,233,210,1);--h:rgba(107,88,76,1)}
+.eoj{left:12.014cqw;top:0cqw;width:14.861cqw;height:2.708cqw;font:400 2.222cqw/1 'Cherry Bomb One',sans-serif;--c:rgba(239,233,210,1);--h:rgba(107,88,76,1)}
+.eok{left:26.875cqw;top:0cqw;width:11.042cqw;height:2.708cqw;font:400 2.222cqw/1 'Cherry Bomb One',sans-serif;--c:rgba(239,233,210,1);--h:rgba(107,88,76,1)}
+.eol{left:35.208cqw;top:6.875cqw;width:37.917cqw;height:2.708cqw}
+.eom{left:4.792cqw;top:5.417cqw;width:20.694cqw;height:4.167cqw}
+.eon{left:0cqw;top:12.153cqw;width:100cqw;height:2.5cqw;font:400 1.667cqw/1 'Cherry Bomb One',sans-serif;--c:rgba(239,233,210,1);--h:rgba(107,88,76,1)}
+.eoo{left:0.208cqw;top:11.875cqw;width:99.792cqw;height:0cqw;height:0;border-top:max(1px,0.069cqw) solid rgba(239,233,210,1)}
+.eop{left:0cqw;top:79.236cqw;width:100cqw;height:16.042cqw}
+.eoq{aspect-ratio:375/1234;background:rgba(255,255,255,1)}
+.eor{left:0cqw;top:0cqw;width:100cqw;height:352.267cqw;background:rgba(239,233,210,1)}
+.eos{left:0cqw;top:0cqw;width:100cqw;height:76.533cqw;background:rgba(171,193,120,1)}
+.eot{left:4.533cqw;top:36.267cqw;width:77.333cqw;height:26.667cqw;font:400 13.333cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(239,233,210,1);text-align:left;white-space:pre-wrap;white-space:pre;line-height:13.333cqw}
+.eou{left:5.067cqw;top:85.867cqw;width:57.333cqw;height:8.533cqw;font:400 8.533cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(171,193,120,1);text-align:left;white-space:nowrap;white-space:pre;line-height:8.533cqw}
+.eov{left:5.067cqw;top:132.8cqw;width:55.733cqw;height:10.133cqw;font:400 8.533cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(171,193,120,1);text-align:left;white-space:nowrap;white-space:pre;line-height:8.533cqw}
+.eow{left:4.533cqw;top:172cqw;width:76cqw;height:9.6cqw;font:400 8.533cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(171,193,120,1);text-align:left;white-space:nowrap;white-space:pre;line-height:8.533cqw}
+.eox{left:4.533cqw;top:236cqw;width:88.8cqw;height:10.133cqw;font:400 8.533cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(171,193,120,1);text-align:left;white-space:nowrap;white-space:pre;line-height:8.533cqw}
+.eoy{left:5.067cqw;top:97.867cqw;width:89.867cqw;height:25.6cqw;font:400 5.333cqw/normal 'Baloo 2',sans-serif;color:rgba(171,193,120,1);text-align:left;white-space:pre-wrap;white-space:pre;line-height:8.533cqw}
+.eoz{left:4.8cqw;top:142.933cqw;width:90.667cqw;height:16.533cqw;font:600 5.333cqw/normal 'Baloo 2',sans-serif;color:rgba(171,193,120,1);text-align:left;white-space:pre-wrap;white-space:pre;line-height:8.533cqw}
+.ep0{left:4.8cqw;top:183.2cqw;width:90.667cqw;height:44.533cqw;font:600 5.333cqw/normal 'Baloo 2',sans-serif;color:rgba(171,193,120,1);text-align:left;white-space:pre-wrap;white-space:pre;line-height:8.533cqw}
+.ep1{left:5.067cqw;top:247.467cqw;width:90.667cqw;height:34.133cqw;font:600 5.333cqw/normal 'Baloo 2',sans-serif;color:rgba(171,193,120,1);text-align:left;white-space:pre-wrap;white-space:pre;line-height:8.533cqw}
+.ep2{left:0cqw;top:0cqw;width:100cqw;height:39.2cqw;background:rgba(171,193,120,1)}
+.ep3{left:82.59cqw;top:7.545cqw;width:3.905cqw;height:3.905cqw}
+.ep4{left:30.133cqw;top:2.4cqw;width:41.6cqw;height:6.133cqw;font:400 5.333cqw/1 'Cherry Bomb One',sans-serif;--c:rgba(239,233,210,1);--h:#abc178}
+.ep5{left:30.133cqw;top:12cqw;width:41.6cqw;height:6.933cqw;font:400 5.333cqw/1 'Cherry Bomb One',sans-serif;--c:rgba(239,233,210,1);--h:#abc178}
+.ep6{left:30.133cqw;top:22.133cqw;width:41.6cqw;height:4.267cqw;font:400 5.333cqw/1 'Cherry Bomb One',sans-serif;--c:rgba(239,233,210,1);--h:#abc178}
+.ep7{left:3.467cqw;top:7.467cqw;width:26.4cqw;height:16.8cqw}
+.ep8{left:78.133cqw;top:5.867cqw;width:7.2cqw;height:7.2cqw}
+.ep9{left:0cqw;top:0cqw;width:10.511cqw;height:10.511cqw;filter:drop-shadow(0cqw 0cqw 5.333cqw rgba(107,88,76,1))}
+.epa{left:78.133cqw;top:18.133cqw;width:7.2cqw;height:7.2cqw}
+.epb{left:0cqw;top:30.667cqw;width:100cqw;height:0cqw;height:0;border-top:max(1px,0.267cqw) solid rgba(239,233,210,1)}
+.epc{left:3.467cqw;top:30.667cqw;width:96.267cqw;height:8.533cqw}
+.epd{left:0cqw;top:289.867cqw;width:100cqw;height:39.2cqw}
+.epe{aspect-ratio:1440/1525;background:rgba(239,233,210,1)}
+.epf{left:0cqw;top:0cqw;width:100cqw;height:36.25cqw;background:rgba(171,193,120,1)}
+.epg{left:8.056cqw;top:13.889cqw;width:67.986cqw;height:23.542cqw;font:400 8.889cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(239,233,210,1);text-align:left;white-space:pre-wrap;white-space:pre;line-height:8.889cqw}
+.eph{left:0cqw;top:43.472cqw;width:100cqw;height:38.542cqw;background:rgba(107,88,76,1)}
+.epi{left:0cqw;top:0cqw;width:100cqw;height:7.847cqw;background:rgba(239,233,210,1)}
+.epj{left:32.778cqw;top:0.972cqw;width:5.556cqw;height:5.972cqw}
+.epk{left:15.486cqw;top:1.736cqw;width:15.208cqw;height:4.444cqw;font:400 4.444cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:left;white-space:nowrap;white-space:pre;line-height:4.444cqw}
+.epl{left:42.778cqw;top:1.736cqw;width:42.361cqw;height:4.444cqw;font:400 3.958cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:left;white-space:nowrap;white-space:pre;line-height:3.958cqw}
+.epm{left:0cqw;top:82.014cqw;width:100cqw;height:7.847cqw}
+.epn{left:0cqw;top:3.893cqw;width:12.078cqw;height:3.519cqw}
+.epo{left:9.634cqw;top:0cqw;width:6.894cqw;height:7.505cqw;transform-origin:0 0;transform:matrix(0.9698,0.2438,-0.2445,0.9696,0,0)}
+.epp{left:1.711cqw;top:4.266cqw;width:10.223cqw;height:2.155cqw;transform-origin:0 0;transform:matrix(0.9956,-0.0932,0.0935,0.9956,0,0);font:400 2.222cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(239,233,210,1);text-align:left;white-space:nowrap;white-space:pre;line-height:2.222cqw}
+.epq{left:0cqw;top:5.224cqw;width:16.181cqw;height:4.722cqw}
+.epr{left:12.906cqw;top:0cqw;width:9.236cqw;height:10.069cqw;transform-origin:0 0;transform:matrix(0.9697,0.2442,-0.2442,0.9697,0,0)}
+.eps{left:2.292cqw;top:5.723cqw;width:13.695cqw;height:2.892cqw;transform-origin:0 0;transform:matrix(0.9956,-0.0934,0.0934,0.9956,0,0);font:400 2.222cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:left;white-space:nowrap;white-space:pre;line-height:2.222cqw}
+.ept{left:52.361cqw;top:73.056cqw;width:16.319cqw;height:8.958cqw}
+.epu{width:3.889cqw;height:4.181cqw;flex:none}
+.epv{left:0cqw;top:36.25cqw;width:100cqw;height:7.222cqw;background:rgba(239,233,210,1);font-size:3.958cqw;--ecart:2.889cqw}
+.epw{left:60.556cqw;top:46.528cqw;width:16.875cqw;height:5.417cqw;font-size:2.083cqw}
+.epx{left:42.222cqw;top:53.125cqw;width:35.208cqw;height:5.764cqw;font-size:2.083cqw}
+.epy{left:42.222cqw;top:46.528cqw;width:16.875cqw;height:5.417cqw;font-size:2.083cqw}
+.epz{left:42.222cqw;top:60.069cqw;width:35.208cqw;height:14.306cqw;font-size:2.083cqw}
+.eq0{left:4.375cqw;top:46.528cqw;width:28.403cqw;height:31.806cqw;overflow:hidden}
+.eq1{left:0cqw;top:89.861cqw;width:100cqw;height:16.042cqw}
+.eq2{aspect-ratio:375/1180;background:rgba(255,255,255,1)}
+.eq3{left:0cqw;top:0cqw;width:100cqw;height:275.467cqw;background:rgba(171,193,120,1)}
+.eq4{left:4.533cqw;top:36.267cqw;width:77.333cqw;height:20.533cqw;font:400 12.8cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(239,233,210,1);text-align:left;white-space:nowrap;white-space:pre;line-height:12.8cqw}
+.eq5{width:6.16cqw;height:6.347cqw;flex:none}
+.eq6{left:0cqw;top:76.8cqw;width:100cqw;height:9.333cqw;background:rgba(239,233,210,1);font-size:6.4cqw;--ecart:3.733cqw}
+.eq7{width:6.16cqw;height:6.533cqw;flex:none}
+.eq8{left:0cqw;top:86.133cqw;width:100cqw;height:9.333cqw;background:rgba(239,233,210,1);font-size:6.4cqw;--ecart:3.733cqw}
+.eq9{left:0cqw;top:95.467cqw;width:100cqw;height:158.933cqw;background:rgba(107,88,76,1)}
+.eqa{left:10.973cqw;top:92.472cqw;width:35.326cqw;height:39.497cqw;transform-origin:0 0;transform:matrix(0.8981,0.4399,-0.4399,0.8981,0,0);overflow:hidden}
+.eqb{left:2.667cqw;top:171.2cqw;width:94.667cqw;height:57.867cqw;font-size:5.333cqw}
+.eqc{left:2.667cqw;top:134.933cqw;width:45.6cqw;height:14.4cqw;font-size:5.333cqw}
+.eqd{left:2.667cqw;top:152.8cqw;width:94.667cqw;height:15.467cqw;font-size:5.333cqw}
+.eqe{left:52.267cqw;top:134.933cqw;width:45.067cqw;height:14.4cqw;font-size:5.333cqw}
+.eqf{left:0cqw;top:10.43cqw;width:32.565cqw;height:9.429cqw}
+.eqg{left:25.974cqw;top:0cqw;width:18.58cqw;height:20.115cqw;transform-origin:0 0;transform:matrix(0.9702,0.2424,-0.2460,0.9693,0,0)}
+.eqh{left:4.612cqw;top:11.428cqw;width:27.561cqw;height:5.775cqw;transform-origin:0 0;transform:matrix(0.9957,-0.0927,0.0941,0.9956,0,0);font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(239,233,210,1);text-align:left;white-space:nowrap;white-space:pre;line-height:6.4cqw}
+.eqi{left:30.133cqw;top:228.8cqw;width:44cqw;height:24cqw}
+.eqj{left:0cqw;top:0cqw;width:100cqw;height:21.067cqw;background:rgba(239,233,210,1)}
+.eqk{left:25.067cqw;top:2.667cqw;width:8.267cqw;height:8.8cqw}
+.eql{left:4.8cqw;top:3.2cqw;width:28.416cqw;height:8.304cqw;font:400 6.4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:left;white-space:nowrap;white-space:pre;line-height:6.4cqw}
+.eqm{left:4.8cqw;top:9.6cqw;width:94.933cqw;height:8.267cqw;font:400 8.533cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:left;white-space:nowrap;white-space:pre;line-height:8.533cqw}
+.eqn{left:0cqw;top:254.4cqw;width:100cqw;height:21.067cqw}
+.eqo{left:0cqw;top:275.467cqw;width:100cqw;height:39.2cqw}
+.eqp{aspect-ratio:1440/4670;background:rgba(255,255,255,1)}
+.eqq{left:0cqw;top:56.736cqw;width:100cqw;height:267.569cqw;background:rgba(239,233,210,1)}
+.eqr{left:0cqw;top:-7.847cqw;width:100cqw;height:71.111cqw;background:linear-gradient(rgba(107,88,76,1) 91%,rgba(239,233,210,1) 100%)}
+.eqs{left:-0.833cqw;top:7.708cqw;width:32.986cqw;height:36.181cqw}
+.eqt{left:67.547cqw;top:9.653cqw;width:34.599cqw;height:36.904cqw;transform-origin:0 0;transform:matrix(1.0000,0.0050,-0.0050,1.0000,0,0);overflow:hidden}
+.equ{left:14.236cqw;top:23.333cqw;width:62.986cqw;height:9.028cqw;font:400 9.028cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(239,233,210,1);text-align:left;white-space:nowrap;white-space:pre;line-height:9.028cqw}
+.eqv{left:0cqw;top:0cqw;width:10.069cqw;height:3.056cqw;border-radius:3.021cqw;background:rgba(239,233,210,1)}
+.eqw{left:0cqw;top:0cqw;width:10.069cqw;height:3.056cqw;font:400 2.222cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:2.222cqw;display:flex;flex-direction:column;justify-content:center}
+.eqx{left:0cqw;top:0cqw;width:25.139cqw;height:4.722cqw;border-radius:3.021cqw;background:rgba(239,233,210,1)}
+.eqy{left:0cqw;top:0cqw;width:25.139cqw;height:4.722cqw;font:400 3.472cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(171,193,120,1);text-align:center;white-space:nowrap;display:flex;flex-direction:column;justify-content:center}
+.eqz{left:0cqw;top:0.139cqw;width:10.069cqw;height:3.056cqw}
+.er0{left:0cqw;top:0cqw;width:15.486cqw;height:2.917cqw;border-radius:3.021cqw;background:rgba(239,233,210,1)}
+.er1{left:0cqw;top:0cqw;width:15.486cqw;height:2.917cqw;font:400 2.222cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:2.222cqw;display:flex;flex-direction:column;justify-content:center}
+.er2{left:0cqw;top:0cqw;width:25.139cqw;height:4.722cqw;font:400 3.472cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(171,193,120,1);text-align:center;white-space:nowrap;white-space:pre;line-height:3.472cqw;display:flex;flex-direction:column;justify-content:center}
+.er3{left:14.167cqw;top:0.208cqw;width:15.486cqw;height:2.917cqw}
+.er4{left:0cqw;top:0cqw;width:13.75cqw;height:3.056cqw;border-radius:3.021cqw;background:rgba(239,233,210,1)}
+.er5{left:0cqw;top:0cqw;width:13.75cqw;height:3.056cqw;font:400 2.222cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:2.222cqw;display:flex;flex-direction:column;justify-content:center}
+.er6{left:34.167cqw;top:0.069cqw;width:13.75cqw;height:3.056cqw}
+.er7{left:0cqw;top:0cqw;width:16.528cqw;height:3.056cqw;border-radius:3.021cqw;background:rgba(239,233,210,1)}
+.er8{left:0cqw;top:0cqw;width:16.528cqw;height:3.056cqw;font:400 2.222cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:2.222cqw;display:flex;flex-direction:column;justify-content:center}
+.er9{left:51.736cqw;top:0.278cqw;width:16.528cqw;height:3.056cqw}
+.era{left:0cqw;top:0cqw;width:19.861cqw;height:3.194cqw;border-radius:3.021cqw;background:rgba(239,233,210,1)}
+.erb{left:0cqw;top:0cqw;width:19.861cqw;height:3.194cqw;font:400 2.222cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:2.222cqw;display:flex;flex-direction:column;justify-content:center}
+.erc{left:71.181cqw;top:0cqw;width:19.861cqw;height:3.194cqw}
+.erd{left:4.167cqw;top:50.069cqw;width:91.042cqw;height:3.333cqw}
+.ere{left:7.083cqw;top:66.736cqw;width:85.972cqw;height:231.25cqw}
+.erf{position:absolute;width:104.84%;height:169.82%;left:-2.28%;top:-0.05%}
+.erg{left:0cqw;top:0cqw;width:39.653cqw;height:32.639cqw;border-radius:6.25cqw;overflow:hidden}
+.erh{left:0;top:0;width:100%;height:100%;background:rgba(9,9,9,0.6);pointer-events:none}
+.eri{left:3.819cqw;top:14.653cqw;width:32.014cqw;height:3.333cqw;font:400 2.778cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(239,233,210,1);text-align:center;white-space:nowrap;white-space:pre;line-height:2.778cqw}
+.erj{left:0.139cqw;top:0cqw;width:39.653cqw;height:32.639cqw}
+.erk{left:4.097cqw;top:14.653cqw;width:31.458cqw;height:3.333cqw;font:400 2.778cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(239,233,210,1);text-align:center;white-space:nowrap;white-space:pre;line-height:2.778cqw}
+.erl{left:46.181cqw;top:0cqw;width:39.653cqw;height:32.639cqw}
+.erm{left:0;top:0;width:100%;height:100%;background:rgba(9,9,9,0.7);pointer-events:none}
+.ern{left:7.778cqw;top:14.653cqw;width:24.097cqw;height:3.333cqw;font:400 2.778cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(239,233,210,1);text-align:center;white-space:nowrap;white-space:pre;line-height:2.778cqw}
+.ero{left:0.139cqw;top:79.444cqw;width:39.653cqw;height:32.639cqw}
+.erp{position:absolute;width:100.00%;height:171.78%;left:0.11%;top:-35.85%}
+.erq{left:4.097cqw;top:14.653cqw;width:33.125cqw;height:3.333cqw;font:400 2.778cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(239,233,210,1);text-align:center;white-space:nowrap;white-space:pre;line-height:2.778cqw}
+.err{left:0cqw;top:158.889cqw;width:39.653cqw;height:32.639cqw}
+.ers{position:absolute;width:108.83%;height:145.77%;left:0.00%;top:-18.81%}
+.ert{left:5.764cqw;top:14.653cqw;width:28.194cqw;height:3.333cqw;font:400 2.778cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(239,233,210,1);text-align:center;white-space:nowrap;white-space:pre;line-height:2.778cqw}
+.eru{left:46.181cqw;top:158.889cqw;width:39.653cqw;height:32.639cqw}
+.erv{position:absolute;width:146.33%;height:100.00%;left:-43.57%;top:-0.08%}
+.erw{left:13.264cqw;top:14.653cqw;width:13.194cqw;height:3.333cqw;font:400 2.778cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(239,233,210,1);text-align:center;white-space:nowrap;white-space:pre;line-height:2.778cqw}
+.erx{left:46.319cqw;top:39.722cqw;width:39.653cqw;height:32.639cqw}
+.ery{position:absolute;width:100.00%;height:161.99%;left:0.03%;top:-5.60%}
+.erz{left:0cqw;top:14.653cqw;width:39.653cqw;height:3.333cqw;font:400 2.778cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(239,233,210,1);text-align:center;white-space:nowrap;white-space:pre;line-height:2.778cqw}
+.es0{left:0.139cqw;top:119.167cqw;width:39.653cqw;height:32.639cqw}
+.es1{position:absolute;width:100.00%;height:162.59%;left:0.03%;top:-0.06%}
+.es2{left:7.153cqw;top:14.653cqw;width:25.347cqw;height:3.333cqw;font:400 2.778cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(239,233,210,1);text-align:center;white-space:nowrap;white-space:pre;line-height:2.778cqw}
+.es3{left:0cqw;top:198.611cqw;width:39.653cqw;height:32.639cqw}
+.es4{position:absolute;width:100.00%;height:161.99%;left:0.03%;top:-5.98%}
+.es5{left:6.181cqw;top:14.653cqw;width:27.292cqw;height:3.333cqw;font:400 2.778cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(239,233,210,1);text-align:center;white-space:nowrap;white-space:pre;line-height:2.778cqw}
+.es6{left:46.181cqw;top:198.611cqw;width:39.653cqw;height:32.639cqw}
+.es7{position:absolute;width:100.00%;height:121.49%;left:0.03%;top:-0.07%}
+.es8{left:12.361cqw;top:14.653cqw;width:15cqw;height:3.333cqw;font:400 2.778cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(239,233,210,1);text-align:center;white-space:nowrap;white-space:pre;line-height:2.778cqw}
+.es9{left:46.181cqw;top:79.444cqw;width:39.653cqw;height:32.639cqw}
+.esa{position:absolute;width:100.00%;height:171.85%;left:0.16%;top:-65.12%}
+.esb{left:0;top:0;width:100%;height:100%;background:rgba(0,0,0,0.7);pointer-events:none}
+.esc{left:6.181cqw;top:14.653cqw;width:27.292cqw;height:5.486cqw;font:400 2.778cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(239,233,210,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:2.778cqw}
+.esd{left:0.139cqw;top:39.722cqw;width:39.653cqw;height:32.639cqw}
+.ese{position:absolute;width:146.33%;height:100.00%;left:-23.13%;top:0.06%}
+.esf{position:absolute;width:146.33%;height:100.00%;left:-23.06%;top:-0.00%}
+.esg{left:0cqw;top:14.653cqw;width:39.653cqw;height:6.736cqw;font:400 2.778cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(239,233,210,1);text-align:center;white-space:pre-wrap;white-space:pre;line-height:2.778cqw}
+.esh{left:46.181cqw;top:119.167cqw;width:39.653cqw;height:32.639cqw}
+.esi{left:0cqw;top:308.264cqw;width:100cqw;height:16.042cqw}
+.esj{aspect-ratio:375/4720;background:rgba(255,255,255,1)}
+.esk{left:0cqw;top:0cqw;width:100cqw;height:1225.867cqw;background:rgba(239,233,210,1)}
+.esl{left:0cqw;top:0cqw;width:100cqw;height:174.133cqw;background:linear-gradient(rgba(107,88,76,1) 92%,rgba(239,233,210,1) 100%)}
+.esm{left:-4cqw;top:32cqw;width:41.867cqw;height:45.867cqw}
+.esn{left:6.933cqw;top:48.267cqw;width:93.067cqw;height:16.267cqw;font:400 13.333cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(239,233,210,1);text-align:left;white-space:nowrap;white-space:pre;line-height:13.333cqw}
+.eso{position:absolute;width:111.01%;height:147.16%;left:-2.36%;top:-13.17%}
+.esp{left:17.079cqw;top:57.527cqw;width:64.555cqw;height:68.855cqw;transform-origin:0 0;transform:matrix(1.0000,0.0050,-0.0050,1.0000,0,0);overflow:hidden}
+.esq{left:0cqw;top:0cqw;width:39.733cqw;height:7.467cqw;border-radius:11.6cqw;background:rgba(239,233,210,1)}
+.esr{left:0cqw;top:0cqw;width:39.733cqw;height:7.467cqw;font:400 5.333cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:5.333cqw;display:flex;flex-direction:column;justify-content:center}
+.ess{left:0cqw;top:0cqw;width:96.533cqw;height:18.133cqw;border-radius:11.6cqw;background:rgba(239,233,210,1)}
+.est{left:0cqw;top:0cqw;width:96.533cqw;height:18.133cqw;font:400 13.333cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(171,193,120,1);text-align:center;white-space:nowrap;white-space:pre;line-height:13.333cqw;display:flex;flex-direction:column;justify-content:center}
+.esu{inset:0;filter:drop-shadow(0 0 2.667cqw rgba(171,193,120,1));}
+.esv{left:5.333cqw;top:134.667cqw;width:39.733cqw;height:7.467cqw}
+.esw{left:0cqw;top:0cqw;width:21.067cqw;height:7.467cqw;border-radius:11.6cqw;background:rgba(239,233,210,1)}
+.esx{left:0cqw;top:0cqw;width:21.067cqw;height:7.467cqw;font:400 5.333cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:5.333cqw;display:flex;flex-direction:column;justify-content:center}
+.esy{left:0cqw;top:0cqw;width:96.533cqw;height:18.133cqw;font:400 13.333cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(171,193,120,1);text-align:center;white-space:nowrap;display:flex;flex-direction:column;justify-content:center}
+.esz{left:40.267cqw;top:124.267cqw;width:21.067cqw;height:7.467cqw}
+.et0{left:0cqw;top:0cqw;width:39.733cqw;height:7.733cqw;border-radius:11.6cqw;background:rgba(239,233,210,1)}
+.et1{left:0cqw;top:0cqw;width:39.733cqw;height:7.733cqw;font:400 5.333cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:5.333cqw;display:flex;flex-direction:column;justify-content:center}
+.et2{left:5.333cqw;top:146.667cqw;width:39.733cqw;height:7.733cqw}
+.et3{left:55.467cqw;top:134.667cqw;width:39.733cqw;height:7.467cqw}
+.et4{left:0cqw;top:0cqw;width:39.733cqw;height:6.933cqw;border-radius:11.6cqw;background:rgba(239,233,210,1)}
+.et5{left:0cqw;top:0cqw;width:39.733cqw;height:6.933cqw;font:400 5.333cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:center;white-space:nowrap;white-space:pre;line-height:5.333cqw;display:flex;flex-direction:column;justify-content:center}
+.et6{left:55.467cqw;top:146.667cqw;width:39.733cqw;height:6.933cqw}
+.et7{left:8.267cqw;top:7.467cqw;width:68.8cqw;height:73.067cqw;border-radius:1.867cqw;background:rgba(107,88,76,1)}
+.et8{position:absolute;width:100.00%;height:149.00%;left:0.00%;top:-35.91%}
+.et9{left:13.6cqw;top:13.067cqw;width:57.867cqw;height:54.933cqw;border-radius:1.6cqw;overflow:hidden}
+.eta{left:8.267cqw;top:72.533cqw;width:68.8cqw;height:4cqw;font:400 4cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(239,233,210,1);text-align:center;white-space:nowrap;white-space:pre;line-height:4cqw}
+.etb{left:83.972cqw;top:7.463cqw;width:11.491cqw;height:12.332cqw;transform-origin:0 0;transform:matrix(-0.6052,0.7961,-0.7961,-0.6052,0,0);filter:drop-shadow(-0.8cqw 1.333cqw 1.867cqw rgba(145,108,79,1))}
+.etc{left:16.772cqw;top:76.796cqw;width:11.491cqw;height:12.332cqw;transform-origin:0 0;transform:matrix(-0.6052,0.7961,-0.7961,-0.6052,0,0);filter:drop-shadow(-0.8cqw 1.333cqw 1.867cqw rgba(145,108,79,1))}
+.etd{left:7.467cqw;top:354.133cqw;width:83.972cqw;height:85.945cqw}
+.ete{position:absolute;width:100.00%;height:140.45%;left:0.02%;top:-20.07%}
+.etf{left:7.467cqw;top:182.4cqw;width:83.972cqw;height:85.945cqw}
+.etg{position:absolute;width:168.77%;height:100.00%;left:-68.73%;top:0.00%}
+.eth{left:7.467cqw;top:440cqw;width:83.972cqw;height:85.945cqw}
+.eti{left:7.467cqw;top:525.867cqw;width:83.972cqw;height:85.945cqw}
+.etj{position:absolute;width:100.00%;height:105.34%;left:-0.18%;top:0.08%}
+.etk{left:7.467cqw;top:611.733cqw;width:83.972cqw;height:85.945cqw}
+.etl{left:7.467cqw;top:869.333cqw;width:83.972cqw;height:85.945cqw}
+.etm{position:absolute;width:168.77%;height:100.00%;left:-37.65%;top:0.02%}
+.etn{left:7.467cqw;top:783.467cqw;width:83.972cqw;height:85.945cqw}
+.eto{position:absolute;width:100.00%;height:140.45%;left:0.00%;top:-3.85%}
+.etp{left:7.467cqw;top:697.6cqw;width:83.972cqw;height:85.945cqw}
+.etq{position:absolute;width:128.99%;height:149.82%;left:-8.29%;top:-22.82%}
+.etr{left:7.467cqw;top:955.2cqw;width:83.972cqw;height:85.945cqw}
+.ets{position:absolute;width:100.00%;height:140.98%;left:0.00%;top:0.04%}
+.ett{left:7.467cqw;top:1041.067cqw;width:83.972cqw;height:85.945cqw}
+.etu{position:absolute;width:100.00%;height:140.45%;left:0.44%;top:-5.12%}
+.etv{left:7.467cqw;top:1126.933cqw;width:83.972cqw;height:85.945cqw}
+.etw{position:absolute;width:168.90%;height:100.00%;left:-56.71%;top:-0.06%}
+.etx{left:8.267cqw;top:72.533cqw;width:68.8cqw;height:4.267cqw;font:400 4.267cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(239,233,210,1);text-align:center;white-space:nowrap;white-space:pre;line-height:4.267cqw}
+.ety{left:7.467cqw;top:268.267cqw;width:83.972cqw;height:85.945cqw}
+.etz{left:0cqw;top:1219.467cqw;width:100.267cqw;height:39.2cqw}
+.eu0{left:0;top:0;width:100%;height:0}
+.eu1{aspect-ratio:1440/3295;background:rgba(255,255,255,1)}
+.eu2{left:38.056cqw;top:44.688cqw;width:21.319cqw;height:2.743cqw;font-size:1.493cqw;border-width:0.139cqw}
+.eu3{left:0cqw;top:157.639cqw;width:100cqw;height:55.139cqw;background:rgba(169,132,103,1)}
+.eu4{left:0cqw;top:0cqw;width:36.528cqw;height:30.069cqw;border-radius:6.25cqw;overflow:hidden}
+.eu5{left:7.083cqw;top:174.306cqw;width:36.528cqw;height:30.069cqw}
+.eu6{left:0cqw;top:0cqw;width:100cqw;height:71.111cqw;background:rgba(171,193,120,1)}
+.eu7{left:0cqw;top:64.306cqw;width:100cqw;height:71.111cqw;background:rgba(107,88,76,1)}
+.eu8{left:7.014cqw;top:71.597cqw;width:75.069cqw;height:13.542cqw;font:400 6.667cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(239,233,210,1);text-align:left;white-space:pre-wrap;white-space:pre;line-height:6.667cqw}
+.eu9{left:7.431cqw;top:162.708cqw;width:75.069cqw;height:6.667cqw;font:400 6.667cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(239,233,210,1);text-align:left;white-space:nowrap;white-space:pre;line-height:6.667cqw}
+.eua{left:6.944cqw;top:81.875cqw;width:41.458cqw;height:21.111cqw;font:600 1.667cqw/1.806cqw 'Baloo 2',sans-serif;color:rgba(239,233,210,1);text-align:left;white-space:pre-wrap;white-space:pre;line-height:1.806cqw}
+.eub{left:0cqw;top:0cqw;width:46.389cqw;height:50.625cqw}
+.eud{left:3.542cqw;top:3.889cqw;width:39.306cqw;height:42.917cqw}
+.eue{left:52.708cqw;top:70.556cqw;width:46.389cqw;height:50.625cqw}
+.euf{left:-2.778cqw;top:57.083cqw;width:105.556cqw;height:7.222cqw;background:rgba(239,233,210,1);font-size:3.958cqw;--ecart:2.889cqw}
+.eug{left:0cqw;top:121.319cqw;width:100cqw;height:36.319cqw;background:rgba(239,233,210,1)}
+.euh{left:40.833cqw;top:123.264cqw;width:18.333cqw;height:6.597cqw;font:400 4.444cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:left;white-space:nowrap;white-space:pre;line-height:4.444cqw}
+.eui{left:6.944cqw;top:112.222cqw;width:12.917cqw;height:3.333cqw;font:400 2.5cqw/1 'Cherry Bomb One',sans-serif;--c:rgba(171,193,120,1);--h:#abc178;background:rgba(239,233,210,1);border-radius:99px}
+.euj{left:41.319cqw;top:205.764cqw;width:20.139cqw;height:2.986cqw;font:400 1.667cqw/1 'Cherry Bomb One',sans-serif;--c:rgba(107,88,76,1);--h:rgba(171,193,120,1);background:rgba(239,233,210,1);border-radius:99px}
+.euk{left:7.083cqw;top:102.986cqw;width:6.319cqw;height:6.319cqw;overflow:hidden}
+.eul{left:11.458cqw;top:102.708cqw;width:13.472cqw;height:6.875cqw;overflow:hidden}
+.eum{left:25.244cqw;top:101.875cqw;width:4.236cqw;height:8.472cqw;transform-origin:0 0;transform:matrix(0.9065,0.4222,-0.4222,0.9065,0,0);overflow:hidden}
+.eun{left:0cqw;top:0cqw;width:13.542cqw;height:14.514cqw}
+.euo{left:12.153cqw;top:0cqw;width:13.542cqw;height:14.514cqw}
+.eup{left:25.278cqw;top:0cqw;width:13.542cqw;height:14.514cqw}
+.euq{left:37.639cqw;top:0cqw;width:13.542cqw;height:14.514cqw}
+.eur{left:12.153cqw;top:12.361cqw;width:13.542cqw;height:14.514cqw}
+.eus{left:37.639cqw;top:12.361cqw;width:13.542cqw;height:14.514cqw}
+.eut{left:0cqw;top:12.361cqw;width:13.542cqw;height:14.514cqw}
+.euu{left:50.625cqw;top:12.361cqw;width:13.542cqw;height:14.514cqw}
+.euv{left:25.347cqw;top:12.361cqw;width:13.542cqw;height:14.514cqw}
+.euw{left:50.694cqw;top:0cqw;width:13.542cqw;height:14.514cqw}
+.eux{left:2.161cqw;top:2.015cqw;width:0.418cqw;height:0.706cqw}
+.euy{left:0.617cqw;top:0.614cqw;width:4.043cqw;height:4.05cqw}
+.euz{left:4.167cqw;top:17.014cqw;width:5.278cqw;height:5.278cqw;overflow:hidden}
+.ev0{left:2.594cqw;top:2.434cqw;width:0.561cqw;height:0.762cqw}
+.ev1{left:29.514cqw;top:17.014cqw;width:5.278cqw;height:5.278cqw;overflow:hidden}
+.ev2{left:2cqw;top:1.993cqw;width:0.503cqw;height:0.578cqw}
+.ev3{left:16.319cqw;top:17.083cqw;width:5.278cqw;height:5.278cqw;overflow:hidden}
+.ev4{left:1.335cqw;top:0.449cqw;width:2.895cqw;height:2.895cqw}
+.ev5{left:0.636cqw;top:1.897cqw;width:1.497cqw;height:2.446cqw}
+.ev6{left:0.486cqw;top:1.736cqw;width:0.278cqw;height:0.278cqw}
+.ev7{left:30.069cqw;top:5cqw;width:4.792cqw;height:4.792cqw;overflow:hidden}
+.ev8{left:1.528cqw;top:1.25cqw;width:2.986cqw;height:4.444cqw}
+.ev9{left:3.75cqw;top:4.097cqw;width:5.139cqw;height:6.736cqw;overflow:hidden}
+.eva{left:1.597cqw;top:1.667cqw;width:5.208cqw;height:1.667cqw}
+.evb{left:14.722cqw;top:4.306cqw;width:7.917cqw;height:4.722cqw;overflow:hidden}
+.evc{left:2.778cqw;top:1.944cqw;width:4.167cqw;height:3.333cqw}
+.evd{left:39.583cqw;top:3.75cqw;width:9.514cqw;height:7.083cqw;overflow:hidden}
+.eve{left:1.042cqw;top:1.181cqw;width:3.77cqw;height:4.328cqw}
+.evf{left:54.514cqw;top:4.097cqw;width:6.389cqw;height:6.944cqw;overflow:hidden}
+.evg{left:0.259cqw;top:0cqw;width:3.858cqw;height:4.375cqw}
+.evh{left:55.208cqw;top:17.778cqw;width:4.375cqw;height:4.375cqw;overflow:hidden}
+.evi{left:0.66cqw;top:0.44cqw;width:3.958cqw;height:4.398cqw}
+.evj{left:41.806cqw;top:17.361cqw;width:5.278cqw;height:5.278cqw;overflow:hidden}
+.evk{left:18.333cqw;top:128.889cqw;width:64.236cqw;height:26.875cqw}
+.evl{left:5.764cqw;top:20.417cqw;width:93.819cqw;height:15.486cqw;font:400 15.278cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(239,233,210,1);text-align:left;white-space:nowrap;text-shadow:0cqw 0.417cqw 0.486cqw rgba(89,101,60,1);white-space:pre;line-height:15.278cqw}
+.evm{left:38.472cqw;top:39.722cqw;width:20.347cqw;height:4.444cqw;font:400 4.444cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(239,233,210,1);text-align:left;white-space:nowrap;text-shadow:0cqw 0.417cqw 0.486cqw rgba(89,102,60,1);white-space:pre;line-height:4.444cqw}
+.evn{left:92.246cqw;top:28.125cqw;width:9.666cqw;height:10.414cqw;transform-origin:0 0;transform:matrix(0.9510,0.3091,-0.3091,0.9510,0,0);filter:drop-shadow(-0.486cqw 0.278cqw 0.486cqw rgba(89,101,60,1))}
+.evo{left:3.429cqw;top:17.569cqw;width:9.561cqw;height:10.264cqw;transform-origin:0 0;transform:matrix(0.8348,0.5506,-0.5506,0.8348,0,0);filter:drop-shadow(0.486cqw -0.139cqw 0.486cqw rgba(89,101,60,1))}
+.evp{position:absolute;width:105.89%;height:140.37%;left:-4.20%;top:-18.33%}
+.evq{left:55.743cqw;top:17.569cqw;width:19.532cqw;height:20.833cqw;transform-origin:0 0;transform:matrix(0.9893,0.1456,-0.1456,0.9893,0,0);overflow:hidden}
+.evr{left:2.066cqw;top:35.643cqw;width:5.694cqw;height:6.111cqw;transform-origin:0 0;transform:matrix(-0.6047,-0.7965,0.7965,-0.6047,0,0);filter:drop-shadow(-0.208cqw 0.347cqw 0.486cqw rgba(89,101,60,1))}
+.evs{left:0cqw;top:0cqw;width:37.292cqw;height:30.069cqw;border-radius:6.25cqw;overflow:hidden}
+.evt{left:59.167cqw;top:174.306cqw;width:37.292cqw;height:30.069cqw}
+.evu{left:0cqw;top:212.778cqw;width:100cqw;height:16.042cqw}
+.evv{aspect-ratio:375/2412;background:rgba(255,255,255,1)}
+.evw{left:31.867cqw;top:140.533cqw;width:40.267cqw;height:5.333cqw;font-size:2.933cqw;border-width:0.267cqw}
+.evx{left:0cqw;top:-17.6cqw;width:100cqw;height:625.867cqw;background:rgba(239,233,210,1)}
+.evy{left:2.933cqw;top:45.067cqw;width:93.333cqw;height:32.8cqw;font:400 16cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(239,233,210,1);text-align:center;white-space:pre-wrap;text-shadow:0cqw 1.6cqw 1.867cqw rgba(89,101,60,1);white-space:pre;line-height:16cqw}
+.evz{left:24.809cqw;top:49.6cqw;width:82.454cqw;height:87.947cqw;transform-origin:0 0;transform:matrix(0.9893,0.1456,-0.1456,0.9893,0,0);overflow:hidden}
+.ew0{left:19.108cqw;top:121.6cqw;width:16.537cqw;height:17.754cqw;transform-origin:0 0;transform:matrix(0.8348,0.5506,-0.5506,0.8348,0,0);filter:drop-shadow(1.867cqw -0.533cqw 1.867cqw rgba(89,101,60,1))}
+.ew1{left:3.531cqw;top:54.782cqw;width:8.084cqw;height:8.675cqw;transform-origin:0 0;transform:matrix(-0.6047,-0.7965,0.7965,-0.6047,0,0);filter:drop-shadow(-0.8cqw 1.333cqw 1.867cqw rgba(89,101,60,1))}
+.ew2{left:90.179cqw;top:52.267cqw;width:11.349cqw;height:12.228cqw;transform-origin:0 0;transform:matrix(0.9510,0.3091,-0.3091,0.9510,0,0);filter:drop-shadow(-1.867cqw 1.067cqw 1.867cqw rgba(89,101,60,1))}
+.ew3{left:22.4cqw;top:124.533cqw;width:59.2cqw;height:18.133cqw;font:400 12.8cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(239,233,210,1);text-align:center;white-space:nowrap;text-shadow:0cqw 1.6cqw 1.867cqw rgba(89,102,60,1);white-space:pre;line-height:12.8cqw}
+.ew4{width:3.92cqw;height:4.214cqw;flex:none}
+.ew5{left:-3.2cqw;top:167.2cqw;width:106.4cqw;height:7.28cqw;background:rgba(239,233,210,1);font-size:4cqw;--ecart:2.912cqw}
+.ew6{left:-0.267cqw;top:174.4cqw;width:100.267cqw;height:165.067cqw}
+.ew7{left:0cqw;top:0cqw;width:82.4cqw;height:90.133cqw}
+.ew9{left:6.291cqw;top:6.924cqw;width:69.818cqw;height:76.409cqw}
+.ewa{left:-10.4cqw;top:183.2cqw;width:82.4cqw;height:90.133cqw}
+.ewb{left:4cqw;top:183.2cqw;width:63.2cqw;height:15.2cqw;font:400 9.6cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(239,233,210,1);text-align:left;white-space:nowrap;white-space:pre;line-height:9.6cqw}
+.ewc{left:4cqw;top:260cqw;width:92cqw;height:100.8cqw;font:600 5.333cqw/5.333cqw 'Baloo 2',sans-serif;color:rgba(239,233,210,1);text-align:left;white-space:pre-wrap;white-space:pre;line-height:5.333cqw}
+.ewd{left:62.4cqw;top:245.333cqw;width:25.333cqw;height:6.933cqw;font:400 5.333cqw/1 'Cherry Bomb One',sans-serif;--c:rgba(171,193,120,1);--h:#abc178;background:rgba(239,233,210,1);border-radius:99px}
+.ewe{left:60.267cqw;top:229.867cqw;width:9.333cqw;height:9.333cqw;overflow:hidden}
+.ewf{left:66.667cqw;top:229.6cqw;width:19.733cqw;height:9.867cqw;overflow:hidden}
+.ewg{left:86.901cqw;top:228.267cqw;width:6.213cqw;height:12.426cqw;transform-origin:0 0;transform:matrix(0.9065,0.4222,-0.4222,0.9065,0,0);overflow:hidden}
+.ewh{left:32.267cqw;top:341.6cqw;width:39.733cqw;height:12cqw;font:400 9.6cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(107,88,76,1);text-align:left;white-space:nowrap;white-space:pre;line-height:9.6cqw}
+.ewi{left:0cqw;top:0cqw;width:21.096cqw;height:22.61cqw}
+.ewj{left:18.932cqw;top:0cqw;width:21.096cqw;height:22.61cqw}
+.ewk{left:39.378cqw;top:0cqw;width:21.096cqw;height:22.61cqw}
+.ewl{left:58.635cqw;top:0cqw;width:21.096cqw;height:22.61cqw}
+.ewm{left:18.932cqw;top:19.257cqw;width:21.096cqw;height:22.61cqw}
+.ewn{left:58.635cqw;top:19.257cqw;width:21.096cqw;height:22.61cqw}
+.ewo{left:0cqw;top:19.257cqw;width:21.096cqw;height:22.61cqw}
+.ewp{left:78.865cqw;top:19.257cqw;width:21.096cqw;height:22.61cqw}
+.ewq{left:39.487cqw;top:19.257cqw;width:21.096cqw;height:22.61cqw}
+.ewr{left:78.973cqw;top:0cqw;width:21.096cqw;height:22.61cqw}
+.ews{left:3.367cqw;top:3.139cqw;width:0.652cqw;height:1.1cqw}
+.ewt{left:0.962cqw;top:0.957cqw;width:6.298cqw;height:6.308cqw}
+.ewu{left:6.491cqw;top:26.505cqw;width:8.222cqw;height:8.222cqw;overflow:hidden}
+.ewv{left:4.04cqw;top:3.791cqw;width:0.874cqw;height:1.187cqw}
+.eww{left:45.978cqw;top:26.505cqw;width:8.222cqw;height:8.222cqw;overflow:hidden}
+.ewx{left:3.116cqw;top:3.105cqw;width:0.783cqw;height:0.901cqw}
+.ewy{left:25.423cqw;top:26.613cqw;width:8.222cqw;height:8.222cqw;overflow:hidden}
+.ewz{left:2.08cqw;top:0.7cqw;width:4.51cqw;height:4.51cqw}
+.ex0{left:0.991cqw;top:2.955cqw;width:2.333cqw;height:3.81cqw}
+.ex1{left:0.757cqw;top:2.705cqw;width:0.433cqw;height:0.433cqw}
+.ex2{left:46.843cqw;top:7.789cqw;width:7.465cqw;height:7.465cqw;overflow:hidden}
+.ex3{left:2.38cqw;top:1.947cqw;width:4.652cqw;height:6.924cqw}
+.ex4{left:5.842cqw;top:6.383cqw;width:8.006cqw;height:10.494cqw;overflow:hidden}
+.ex5{left:2.488cqw;top:2.596cqw;width:8.114cqw;height:2.596cqw}
+.ex6{left:22.935cqw;top:6.707cqw;width:12.333cqw;height:7.356cqw;overflow:hidden}
+.ex7{left:4.327cqw;top:3.029cqw;width:6.491cqw;height:5.193cqw}
+.ex8{left:61.664cqw;top:5.842cqw;width:14.821cqw;height:11.035cqw;overflow:hidden}
+.ex9{left:1.623cqw;top:1.839cqw;width:5.873cqw;height:6.742cqw}
+.exa{left:84.923cqw;top:6.383cqw;width:9.953cqw;height:10.818cqw;overflow:hidden}
+.exb{left:0.403cqw;top:0cqw;width:6.01cqw;height:6.816cqw}
+.exc{left:86.005cqw;top:27.695cqw;width:6.816cqw;height:6.816cqw;overflow:hidden}
+.exd{left:1.028cqw;top:0.685cqw;width:6.166cqw;height:6.852cqw}
+.exe{left:65.126cqw;top:27.046cqw;width:8.222cqw;height:8.222cqw;overflow:hidden}
+.exf{left:0cqw;top:353.6cqw;width:100.069cqw;height:41.867cqw}
+.exg{left:-0.267cqw;top:398.933cqw;width:100.267cqw;height:209.333cqw;background:rgba(169,132,103,1)}
+.exh{left:4.267cqw;top:401.867cqw;width:93.6cqw;height:8.533cqw;font:400 8.533cqw/normal 'Cherry Bomb One',sans-serif;color:rgba(239,233,210,1);text-align:left;white-space:nowrap;white-space:pre;line-height:8.533cqw}
+.exi{left:7.467cqw;top:411.467cqw;width:83.972cqw;height:85.945cqw}
+.exj{left:7.467cqw;top:497.333cqw;width:83.972cqw;height:85.945cqw}
+.exk{left:24cqw;top:587.733cqw;width:50.133cqw;height:8cqw;font:400 4.267cqw/1 'Cherry Bomb One',sans-serif;--c:rgba(107,88,76,1);--h:rgba(171,193,120,1);background:rgba(239,233,210,1);border-radius:99px}
+.exl{left:0cqw;top:604cqw;width:100cqw;height:39.2cqw}
